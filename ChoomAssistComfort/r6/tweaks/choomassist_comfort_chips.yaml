@@ -1,30 +1,59 @@
 # ChoomAssistComfort utility chips (quickslot consumables).
-# Cloned from vanilla boosters so they work without custom meshes.
-# Scripts detect these TweakDBIDs and run comfort payloads instead of the base effect.
-# Note: REDmod deploy uses tweaks/choomassist_comfort_chips.tweak (native).
-# This YAML is the TweakXL-equivalent for PC frameworks / documentation.
+# Mirror of tweaks/choomassist_comfort_chips.tweak for TweakXL / docs.
+# REDmod deploy uses the native .tweak — inherit LongLasting with full fields
+# (cloning Items.HealthBooster in a mod-only .tweak only wrote quality/canDrop).
 
 Items.ChoomAssistComfort_AssistChip:
-  $base: Items.HealthBooster
+  $base: Items.LongLasting
+  displayName: LocKey#43539
+  localizedDescription: LocKey#43540
+  iconPath: health_booster
+  consumableBaseName: ConsumableBaseName.HealthBooster
   quality: Quality.Legendary
   canDrop: false
+  statModifierGroups:
+    - Items.LongLastingConsumableDuration
 
 Items.ChoomAssistComfort_EddiesChip:
-  $base: Items.StaminaBooster
+  $base: Items.LongLasting
+  displayName: LocKey#43542
+  localizedDescription: LocKey#43543
+  iconPath: stamina_booster
+  consumableBaseName: ConsumableBaseName.StaminaBooster
   quality: Quality.Legendary
   canDrop: false
+  statModifierGroups:
+    - Items.LongLastingConsumableDuration
 
 Items.ChoomAssistComfort_GhostChip:
-  $base: Items.MemoryBooster
+  $base: Items.LongLasting
+  displayName: LocKey#43545
+  localizedDescription: LocKey#43546
+  iconPath: memory_booster
+  consumableBaseName: ConsumableBaseName.MemoryBooster
   quality: Quality.Legendary
   canDrop: false
+  statModifierGroups:
+    - Items.LongLastingConsumableDuration
 
 Items.ChoomAssistComfort_AccessChip:
-  $base: Items.CarryCapacityBooster
+  $base: Items.LongLasting
+  displayName: LocKey#43548
+  localizedDescription: LocKey#43549
+  iconPath: carry_capacity_booster
+  consumableBaseName: ConsumableBaseName.CarryCapacityBooster
   quality: Quality.Legendary
   canDrop: false
+  statModifierGroups:
+    - Items.LongLastingConsumableDuration
 
 Items.ChoomAssistComfort_GuardianChip:
-  $base: Items.HealthBooster
+  $base: Items.LongLasting
+  displayName: LocKey#43539
+  localizedDescription: LocKey#43540
+  iconPath: health_booster
+  consumableBaseName: ConsumableBaseName.HealthBooster
   quality: Quality.Legendary
   canDrop: false
+  statModifierGroups:
+    - Items.LongLastingConsumableDuration

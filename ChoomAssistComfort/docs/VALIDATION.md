@@ -24,6 +24,9 @@ Confirm after deploy:
 
 - `r6/cache/modded/final.redscripts` contains `ChoomAssistComfort`
 - `r6/cache/modded/tweakdb_ep1.str` contains `ChoomAssistComfort_AssistChip` (and siblings)
+- Chip records must also expose LongLasting flats (e.g. `Items.ChoomAssistComfort_AssistChip.iconPath`,
+  `.itemType` / inherited consumable fields) — **not** only `.quality` / `.canDrop`.
+  Thin clones of `Items.HealthBooster` in a mod-only `.tweak` fail to flatten and never grant.
 
 ## Launch
 
