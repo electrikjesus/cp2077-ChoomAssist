@@ -1,6 +1,8 @@
 # ChoomAssistComfort utility chips (quickslot consumables).
 # Cloned from vanilla boosters so they work without custom meshes.
 # Scripts detect these TweakDBIDs and run comfort payloads instead of the base effect.
+# Note: REDmod deploy uses tweaks/choomassist_comfort_chips.tweak (native).
+# This YAML is the TweakXL-equivalent for PC frameworks / documentation.
 
 Items.ChoomAssistComfort_AssistChip:
   $base: Items.HealthBooster
@@ -13,7 +15,7 @@ Items.ChoomAssistComfort_EddiesChip:
   canDrop: false
 
 Items.ChoomAssistComfort_GhostChip:
-  $base: Items.OxygenBooster
+  $base: Items.MemoryBooster
   quality: Quality.Legendary
   canDrop: false
 
@@ -23,6 +25,6 @@ Items.ChoomAssistComfort_AccessChip:
   canDrop: false
 
 Items.ChoomAssistComfort_GuardianChip:
-  $base: Items.FirstAidWhiffV0
+  $base: Items.HealthBooster
   quality: Quality.Legendary
   canDrop: false

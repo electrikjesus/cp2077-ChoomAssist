@@ -6,33 +6,32 @@ This is the REDmod edition on branch `modio/choomassist-comfort`. The full CET o
 
 ## What you get
 
-Five consumable **chips** (grant themselves into inventory when you load a save). Put them on the vanilla **consumable quickslot / D-pad**:
+Five consumable **chips** (grant themselves into inventory when you load a save). Put them on the vanilla **consumable quickslot / D-pad** — not the quickhack wheel:
 
 | Chip (inventory) | Looks like (clone) | Action |
 | --- | --- | --- |
 | Assist Chip | Health Booster (Legendary) | Classic all-assists + progression (attrs / points / skillbooks) |
 | Eddies Chip | Stamina Booster (Legendary) | +100000 eddies |
-| Ghost Chip | Oxygen Booster (Legendary) | Full stealth bundle |
+| Ghost Chip | Memory Booster (Legendary) | Full stealth bundle |
 | Access Chip (Bypass locks) | Carry Capacity Booster (Legendary) | Unlock/open the door or vehicle under your reticle |
-| Guardian Chip (God mode) | MaxDoc / First Aid (Legendary) | Toggle: no damage taken, ammo top-up, no fall damage |
+| Guardian Chip (God mode) | Health Booster (Legendary) | Toggle: no damage taken, ammo top-up, no fall damage |
 
 Guardian is a **toggle** (use again to turn off). Scripted quest kills can still end the run.
 
-## Install (REDmod / local PC)
+## Settings → Mods button
 
-1. Copy the `ChoomAssistComfort` folder to:
-   `Cyberpunk 2077/mods/ChoomAssistComfort`
-2. Enable REDmod / launch so the mod is deployed.
-3. Load a save. You should receive the five chips.
-4. Assign them to consumable quickslots.
+That menu is **mod.io** (sign in with a CD PROJEKT RED account). It does **not** list local folders under `mods/`. Local REDmod packages load when the game is launched with `-modded` after a successful `redMod deploy`.
 
-### Local script test (Windows, from CDPR docs)
+## Install (local PC / REDmod)
 
-```bat
-RedMod.exe validate-mod-scripts -root="C:\path\to\Cyberpunk 2077" -compile -directory="C:\path\to\ChoomAssistComfort"
-```
-
-Then copy compiled patches from the mod’s `r6/cache` into `r6/c77` and launch with `-LoadScriptMods`.
+1. Copy this folder to `Cyberpunk 2077/mods/ChoomAssistComfort` with:
+   - `info.json`
+   - `scripts/cyberpunk/...` (official SCC overlays)
+   - `tweaks/choomassist_comfort_chips.tweak`
+2. Deploy: `redMod.exe deploy -root="<game>" -mod=ChoomAssistComfort -force`
+3. Launch with `-modded` (Steam launch options: `-modded %command%`).
+4. Load a save. You should receive the five chips in **Consumables**.
+5. Assign them to consumable quickslots.
 
 See [docs/VALIDATION.md](docs/VALIDATION.md).
 

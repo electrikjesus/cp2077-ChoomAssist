@@ -1,0 +1,35 @@
+package Items
+using RTDB, ItemAction
+
+// Quickslot consumable chips. Cloned from vanilla LongLasting boosters for meshes/icons.
+// Scripts intercept Consume and run comfort payloads instead of the base buff.
+
+ChoomAssistComfort_AssistChip : HealthBooster
+{
+	quality = "Quality.Legendary";
+	canDrop = false;
+}
+
+ChoomAssistComfort_EddiesChip : StaminaBooster
+{
+	quality = "Quality.Legendary";
+	canDrop = false;
+}
+
+ChoomAssistComfort_GhostChip : MemoryBooster
+{
+	quality = "Quality.Legendary";
+	canDrop = false;
+}
+
+ChoomAssistComfort_AccessChip : CarryCapacityBooster
+{
+	quality = "Quality.Legendary";
+	canDrop = false;
+}
+
+ChoomAssistComfort_GuardianChip : HealthBooster
+{
+	quality = "Quality.Legendary";
+	canDrop = false;
+}
