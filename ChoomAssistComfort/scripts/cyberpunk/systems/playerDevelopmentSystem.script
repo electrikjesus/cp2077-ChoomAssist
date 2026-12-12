@@ -3444,7 +3444,6 @@ class PlayerDevelopmentSystem extends ScriptableSystem
 	{
 		var data : PlayerDevelopmentData;
 		var updatePDS : UpdatePlayerDevelopment;
-		var player : PlayerPuppet;
 		if( !( GetDevelopmentData( request.owner ) ) )
 		{
 			data = new PlayerDevelopmentData;
@@ -3462,14 +3461,15 @@ class PlayerDevelopmentSystem extends ScriptableSystem
 			data = GetDevelopmentData( request.owner );
 		}
 		data.OnAttach();
-		// ChoomAssistComfort: PDS attach always fires on save load.
-		player = ( ( PlayerPuppet )( request.owner ) );
-		if( player )
-		{
-			GameInstance.GetActivityLogSystem( player.GetGame() ).AddLog( "CAC: PDS OnPlayerAttach" );
-			GameInstance.GetTransactionSystem( player.GetGame() ).GiveItemByTDBID( player, T"Items.money", 12345 );
-			ChoomAssistComfortGrants.Run( player, true );
-		}
+		// ChoomAssistComfort: inline canary on PDS attach (GameObject owner, no custom class).
+		GameInstance.GetActivityLogSystem( request.owner.GetGame() ).AddLog( "CAC: PDS OnPlayerAttach" );
+		GameInstance.GetTransactionSystem( request.owner.GetGame() ).GiveItemByTDBID( request.owner, T"Items.money", 12345 );
+		GameInstance.GetTransactionSystem( request.owner.GetGame() ).GiveItemByTDBID( request.owner, T"Items.HealthBooster", 1 );
+		GameInstance.GetTransactionSystem( request.owner.GetGame() ).GiveItemByTDBID( request.owner, T"Items.ChoomAssistComfort_AssistChip", 1 );
+		GameInstance.GetTransactionSystem( request.owner.GetGame() ).GiveItemByTDBID( request.owner, T"Items.ChoomAssistComfort_EddiesChip", 1 );
+		GameInstance.GetTransactionSystem( request.owner.GetGame() ).GiveItemByTDBID( request.owner, T"Items.ChoomAssistComfort_GhostChip", 1 );
+		GameInstance.GetTransactionSystem( request.owner.GetGame() ).GiveItemByTDBID( request.owner, T"Items.ChoomAssistComfort_AccessChip", 1 );
+		GameInstance.GetTransactionSystem( request.owner.GetGame() ).GiveItemByTDBID( request.owner, T"Items.ChoomAssistComfort_GuardianChip", 1 );
 	}
 
 	private function OnPlayerDetach( request : PlayerDetachRequest )

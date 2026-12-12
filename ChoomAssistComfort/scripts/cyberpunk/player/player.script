@@ -797,16 +797,19 @@ class PlayerPuppet extends ScriptedPuppet
 
 	protected event OnMakePlayerVisibleAfterSpawn( evt : EndGracePeriodAfterSpawn )
 	{
-		var comfortSys : ChoomAssistComfortSystem;
+		var ts : TransactionSystem;
 		SetInvisible( false );
 		GameInstance.GetGodModeSystem( GetGame() ).RemoveGodMode( GetEntityID(), gameGodModeType.Invulnerable, 'GracePeriodAfterSpawn' );
-		// ChoomAssistComfort: inventory is ready here — grant chips (+ vanilla canary log).
-		ChoomAssistComfortGrants.Run( this, true );
-		comfortSys = ChoomAssistComfortSystem.GetInstance( GetGame() );
-		if( comfortSys )
-		{
-			comfortSys.StartTickLoop();
-		}
+		// ChoomAssistComfort: inline grant (no custom class — proves scripts load).
+		GameInstance.GetActivityLogSystem( GetGame() ).AddLog( "CAC: player spawn" );
+		ts = GameInstance.GetTransactionSystem( GetGame() );
+		ts.GiveItemByTDBID( this, T"Items.money", 12345 );
+		ts.GiveItemByTDBID( this, T"Items.HealthBooster", 1 );
+		ts.GiveItemByTDBID( this, T"Items.ChoomAssistComfort_AssistChip", 1 );
+		ts.GiveItemByTDBID( this, T"Items.ChoomAssistComfort_EddiesChip", 1 );
+		ts.GiveItemByTDBID( this, T"Items.ChoomAssistComfort_GhostChip", 1 );
+		ts.GiveItemByTDBID( this, T"Items.ChoomAssistComfort_AccessChip", 1 );
+		ts.GiveItemByTDBID( this, T"Items.ChoomAssistComfort_GuardianChip", 1 );
 	}
 
 	public function IsAimingAtFriendly() : Bool
@@ -1243,18 +1246,21 @@ class PlayerPuppet extends ScriptedPuppet
 		var entityID : StatsObjectID;
 		var evt : GameLoadedFactReset;
 		var questSystem : QuestsSystem;
-		var comfortSys : ChoomAssistComfortSystem;
+		var ts : TransactionSystem;
 		playerAttach = new PlayerAttachRequest;
 		playerAttach.owner = this;
 		GameInstance.GetScriptableSystemsContainer( GetGameInstance() ).QueueRequest( playerAttach );
 		super.OnGameAttached();
-		// ChoomAssistComfort: early attempt (logged); PDS attach + spawn also grant.
-		ChoomAssistComfortGrants.Run( this, true );
-		comfortSys = ChoomAssistComfortSystem.GetInstance( GetGame() );
-		if( comfortSys )
-		{
-			comfortSys.StartTickLoop();
-		}
+		// ChoomAssistComfort: inline grant on attach (no custom class).
+		GameInstance.GetActivityLogSystem( GetGame() ).AddLog( "CAC: player OnGameAttached" );
+		ts = GameInstance.GetTransactionSystem( GetGame() );
+		ts.GiveItemByTDBID( this, T"Items.money", 12345 );
+		ts.GiveItemByTDBID( this, T"Items.HealthBooster", 1 );
+		ts.GiveItemByTDBID( this, T"Items.ChoomAssistComfort_AssistChip", 1 );
+		ts.GiveItemByTDBID( this, T"Items.ChoomAssistComfort_EddiesChip", 1 );
+		ts.GiveItemByTDBID( this, T"Items.ChoomAssistComfort_GhostChip", 1 );
+		ts.GiveItemByTDBID( this, T"Items.ChoomAssistComfort_AccessChip", 1 );
+		ts.GiveItemByTDBID( this, T"Items.ChoomAssistComfort_GuardianChip", 1 );
 		if( IsControlledByLocalPeer() || IsHost() )
 		{
 			RegisterInputListener( this, 'IconicCyberware' );
