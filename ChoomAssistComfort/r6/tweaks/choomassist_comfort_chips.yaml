@@ -1,0 +1,28 @@
+# ChoomAssistComfort utility chips (quickslot consumables).
+# Cloned from vanilla boosters so they work without custom meshes.
+# Scripts detect these TweakDBIDs and run comfort payloads instead of the base effect.
+
+Items.ChoomAssistComfort_AssistChip:
+  $base: Items.HealthBooster
+  quality: Quality.Legendary
+  canDrop: false
+
+Items.ChoomAssistComfort_EddiesChip:
+  $base: Items.StaminaBooster
+  quality: Quality.Legendary
+  canDrop: false
+
+Items.ChoomAssistComfort_GhostChip:
+  $base: Items.OxygenBooster
+  quality: Quality.Legendary
+  canDrop: false
+
+Items.ChoomAssistComfort_AccessChip:
+  $base: Items.CarryCapacityBooster
+  quality: Quality.Legendary
+  canDrop: false
+
+Items.ChoomAssistComfort_GuardianChip:
+  $base: Items.FirstAidWhiffV0
+  quality: Quality.Legendary
+  canDrop: false
