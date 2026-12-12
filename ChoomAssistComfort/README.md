@@ -27,7 +27,7 @@ That menu is **mod.io** (sign in with a CD PROJEKT RED account). It does **not**
 1. Copy this folder to `Cyberpunk 2077/mods/ChoomAssistComfort` with:
    - `info.json`
    - `scripts/cyberpunk/...` (official SCC overlays)
-   - `tweaks/choomassist_comfort_chips.tweak`
+   - `tweaks/base/gameplay/static_data/database/items/consumables/longlasting.tweak`
 2. Deploy: `redMod.exe deploy -root="<game>" -mod=ChoomAssistComfort -force`
 3. Launch with `-modded` (Steam launch options: `-modded %command%`).
 4. Load a save. You should receive the five chips in **Consumables**.

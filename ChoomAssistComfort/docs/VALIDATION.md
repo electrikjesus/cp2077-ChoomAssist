@@ -7,11 +7,14 @@ ChoomAssistComfort/
   info.json
   scripts/cyberpunk/items/actions/itemActionsHelper.script   # ConsumeItem hook
   scripts/cyberpunk/systems/choomAssistComfortSystem.script  # payloads + tick
-  tweaks/choomassist_comfort_chips.tweak                     # native REDmod items
+  tweaks/base/gameplay/static_data/database/items/consumables/longlasting.tweak
+      # full vanilla copy + chip clones (REDmod requires this path for inheritance)
   r6/tweaks/choomassist_comfort_chips.yaml                   # TweakXL mirror (docs / PC frameworks)
 ```
 
 Official SCC does **not** accept community `func` / `ref` / `@wrapMethod` in the local REDmod deploy path used here. Hooks are classic path overlays under `scripts/cyberpunk/…`.
+
+Do **not** define new items only under `tweaks/*.tweak` at the mod root — REDmod will register names but will not flatten inheritance from `HealthBooster` / `LongLasting`, so `GiveItemByTDBID` grants nothing.
 
 ## Deploy (Proton / Windows)
 
@@ -24,9 +27,10 @@ Confirm after deploy:
 
 - `r6/cache/modded/final.redscripts` contains `ChoomAssistComfort`
 - `r6/cache/modded/tweakdb_ep1.str` contains `ChoomAssistComfort_AssistChip` (and siblings)
-- Chip records must also expose LongLasting flats (e.g. `Items.ChoomAssistComfort_AssistChip.iconPath`,
-  `.itemType` / inherited consumable fields) — **not** only `.quality` / `.canDrop`.
-  Thin clones of `Items.HealthBooster` in a mod-only `.tweak` fail to flatten and never grant.
+- After deploy, `Items.ChoomAssistComfort_AssistChip` flats should match a vanilla booster
+  (iconPath / objectActions / OnEquip / …). Only `.quality`+`.canDrop` means inheritance failed.
+- On load, Activity Log should show `ChoomAssistComfort: grant on attach` and
+  `EnsureChips assistQty=1` (0 means GiveItem still failed).
 
 ## Launch
 
