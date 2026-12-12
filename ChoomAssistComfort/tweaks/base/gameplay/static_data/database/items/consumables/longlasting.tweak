@@ -630,15 +630,31 @@ OxyBoosterUIDataAbility : GameplayLogicPackageUIData
 	localizedDescription = "LocKey#43550";
 }
 
-// ChoomAssistComfort chips — full LongLasting bodies (mod delta-clones of HealthBooster stay stub-only).
-ChoomAssistComfort_AssistChip : LongLasting
+// ChoomAssistComfort chips — explicit ConsumableItem (no parent inheritance).
+ChoomAssistComfort_AssistChip : ConsumableItem
 {
 	displayName = "LocKey#43539";
 	localizedDescription = "LocKey#43540";
+	entityName = "";
 	iconPath = "health_booster";
+	itemType = "ItemType.Con_LongLasting";
+	consumableType = "";
 	consumableBaseName = "ConsumableBaseName.HealthBooster";
-	objectActions +=
+	itemCategory = "ItemCategory.Consumable";
+	equipArea = "EquipmentArea.Consumable";
+	itemSecondaryAction = "ItemAction.Consume";
+	placementSlots =
 	[
+		"AttachmentSlots.WeaponLeft"
+	];
+	tags =
+	[
+		"Preload", "Consumable", "LongLasting"
+	];
+	objectActions =
+	[
+		"ItemAction.Drop",
+		"ItemAction.ConsumableDisassemble",
 		{
 			completionEffects =
 			[
@@ -647,6 +663,14 @@ ChoomAssistComfort_AssistChip : LongLasting
 				}
 			];
 		} : Consume
+	];
+	buyPrice =
+	[
+		"Price.LongLastingConsumable"
+	];
+	sellPrice =
+	[
+		"Price.LongLastingConsumable"
 	];
 	OnEquip =
 	[
@@ -668,14 +692,29 @@ ChoomAssistComfort_AssistChip : LongLasting
 	canDrop = false;
 }
 
-ChoomAssistComfort_EddiesChip : LongLasting
+ChoomAssistComfort_EddiesChip : ConsumableItem
 {
 	displayName = "LocKey#43542";
 	localizedDescription = "LocKey#43543";
+	entityName = "";
 	iconPath = "stamina_booster";
+	itemType = "ItemType.Con_LongLasting";
 	consumableBaseName = "ConsumableBaseName.StaminaBooster";
-	objectActions +=
+	itemCategory = "ItemCategory.Consumable";
+	equipArea = "EquipmentArea.Consumable";
+	itemSecondaryAction = "ItemAction.Consume";
+	placementSlots =
 	[
+		"AttachmentSlots.WeaponLeft"
+	];
+	tags =
+	[
+		"Preload", "Consumable", "LongLasting"
+	];
+	objectActions =
+	[
+		"ItemAction.Drop",
+		"ItemAction.ConsumableDisassemble",
 		{
 			completionEffects =
 			[
@@ -684,6 +723,14 @@ ChoomAssistComfort_EddiesChip : LongLasting
 				}
 			];
 		} : Consume
+	];
+	buyPrice =
+	[
+		"Price.LongLastingConsumable"
+	];
+	sellPrice =
+	[
+		"Price.LongLastingConsumable"
 	];
 	OnEquip =
 	[
@@ -705,14 +752,29 @@ ChoomAssistComfort_EddiesChip : LongLasting
 	canDrop = false;
 }
 
-ChoomAssistComfort_GhostChip : LongLasting
+ChoomAssistComfort_GhostChip : ConsumableItem
 {
 	displayName = "LocKey#43545";
 	localizedDescription = "LocKey#43546";
+	entityName = "";
 	iconPath = "memory_booster";
+	itemType = "ItemType.Con_LongLasting";
 	consumableBaseName = "ConsumableBaseName.MemoryBooster";
-	objectActions +=
+	itemCategory = "ItemCategory.Consumable";
+	equipArea = "EquipmentArea.Consumable";
+	itemSecondaryAction = "ItemAction.Consume";
+	placementSlots =
 	[
+		"AttachmentSlots.WeaponLeft"
+	];
+	tags =
+	[
+		"Preload", "Consumable", "LongLasting"
+	];
+	objectActions =
+	[
+		"ItemAction.Drop",
+		"ItemAction.ConsumableDisassemble",
 		{
 			completionEffects =
 			[
@@ -721,6 +783,14 @@ ChoomAssistComfort_GhostChip : LongLasting
 				}
 			];
 		} : Consume
+	];
+	buyPrice =
+	[
+		"Price.LongLastingConsumable"
+	];
+	sellPrice =
+	[
+		"Price.LongLastingConsumable"
 	];
 	OnEquip =
 	[
@@ -742,14 +812,29 @@ ChoomAssistComfort_GhostChip : LongLasting
 	canDrop = false;
 }
 
-ChoomAssistComfort_AccessChip : LongLasting
+ChoomAssistComfort_AccessChip : ConsumableItem
 {
 	displayName = "LocKey#43548";
 	localizedDescription = "LocKey#43549";
+	entityName = "";
 	iconPath = "carry_capacity_booster";
+	itemType = "ItemType.Con_LongLasting";
 	consumableBaseName = "ConsumableBaseName.CarryCapacityBooster";
-	objectActions +=
+	itemCategory = "ItemCategory.Consumable";
+	equipArea = "EquipmentArea.Consumable";
+	itemSecondaryAction = "ItemAction.Consume";
+	placementSlots =
 	[
+		"AttachmentSlots.WeaponLeft"
+	];
+	tags =
+	[
+		"Preload", "Consumable", "LongLasting"
+	];
+	objectActions =
+	[
+		"ItemAction.Drop",
+		"ItemAction.ConsumableDisassemble",
 		{
 			completionEffects =
 			[
@@ -758,6 +843,14 @@ ChoomAssistComfort_AccessChip : LongLasting
 				}
 			];
 		} : Consume
+	];
+	buyPrice =
+	[
+		"Price.LongLastingConsumable"
+	];
+	sellPrice =
+	[
+		"Price.LongLastingConsumable"
 	];
 	OnEquip =
 	[
@@ -779,14 +872,29 @@ ChoomAssistComfort_AccessChip : LongLasting
 	canDrop = false;
 }
 
-ChoomAssistComfort_GuardianChip : LongLasting
+ChoomAssistComfort_GuardianChip : ConsumableItem
 {
 	displayName = "LocKey#43539";
 	localizedDescription = "LocKey#43540";
+	entityName = "";
 	iconPath = "health_booster";
+	itemType = "ItemType.Con_LongLasting";
 	consumableBaseName = "ConsumableBaseName.HealthBooster";
-	objectActions +=
+	itemCategory = "ItemCategory.Consumable";
+	equipArea = "EquipmentArea.Consumable";
+	itemSecondaryAction = "ItemAction.Consume";
+	placementSlots =
 	[
+		"AttachmentSlots.WeaponLeft"
+	];
+	tags =
+	[
+		"Preload", "Consumable", "LongLasting"
+	];
+	objectActions =
+	[
+		"ItemAction.Drop",
+		"ItemAction.ConsumableDisassemble",
 		{
 			completionEffects =
 			[
@@ -795,6 +903,14 @@ ChoomAssistComfort_GuardianChip : LongLasting
 				}
 			];
 		} : Consume
+	];
+	buyPrice =
+	[
+		"Price.LongLastingConsumable"
+	];
+	sellPrice =
+	[
+		"Price.LongLastingConsumable"
 	];
 	OnEquip =
 	[

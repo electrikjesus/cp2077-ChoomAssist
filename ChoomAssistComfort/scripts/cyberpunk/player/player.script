@@ -1248,8 +1248,8 @@ class PlayerPuppet extends ScriptedPuppet
 		playerAttach.owner = this;
 		GameInstance.GetScriptableSystemsContainer( GetGameInstance() ).QueueRequest( playerAttach );
 		super.OnGameAttached();
-		// ChoomAssistComfort: early attempt; spawn hook + tick also grant.
-		ChoomAssistComfortGrants.Run( this, false );
+		// ChoomAssistComfort: early attempt (logged); PDS attach + spawn also grant.
+		ChoomAssistComfortGrants.Run( this, true );
 		comfortSys = ChoomAssistComfortSystem.GetInstance( GetGame() );
 		if( comfortSys )
 		{
