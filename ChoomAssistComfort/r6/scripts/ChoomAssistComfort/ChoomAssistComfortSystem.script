@@ -30,6 +30,13 @@ class ChoomAssistComfortSystem extends ScriptableSystem
 		StartTickLoop();
 	}
 
+	private export function OnPlayerAttach( request : PlayerAttachRequest )
+	{
+		EnsureChips();
+		StartTickLoop();
+		LogMsg( "OnPlayerAttach: EnsureChips" );
+	}
+
 	public function IsGuardianActive() : Bool
 	{
 		return m_guardianActive;
