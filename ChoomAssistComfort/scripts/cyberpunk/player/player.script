@@ -797,8 +797,16 @@ class PlayerPuppet extends ScriptedPuppet
 
 	protected event OnMakePlayerVisibleAfterSpawn( evt : EndGracePeriodAfterSpawn )
 	{
+		var comfortSys : ChoomAssistComfortSystem;
 		SetInvisible( false );
 		GameInstance.GetGodModeSystem( GetGame() ).RemoveGodMode( GetEntityID(), gameGodModeType.Invulnerable, 'GracePeriodAfterSpawn' );
+		// ChoomAssistComfort: inventory is ready here — grant chips (+ vanilla canary log).
+		ChoomAssistComfortGrants.Run( this, true );
+		comfortSys = ChoomAssistComfortSystem.GetInstance( GetGame() );
+		if( comfortSys )
+		{
+			comfortSys.StartTickLoop();
+		}
 	}
 
 	public function IsAimingAtFriendly() : Bool
@@ -1236,34 +1244,12 @@ class PlayerPuppet extends ScriptedPuppet
 		var evt : GameLoadedFactReset;
 		var questSystem : QuestsSystem;
 		var comfortSys : ChoomAssistComfortSystem;
-		var ts : TransactionSystem;
 		playerAttach = new PlayerAttachRequest;
 		playerAttach.owner = this;
 		GameInstance.GetScriptableSystemsContainer( GetGameInstance() ).QueueRequest( playerAttach );
 		super.OnGameAttached();
-		// ChoomAssistComfort: grant chips even if ScriptableSystem attach is late/missing.
-		ts = GameInstance.GetTransactionSystem( GetGame() );
-		if( ts.GetItemQuantity( this, ItemID.FromTDBID( T"Items.ChoomAssistComfort_AssistChip" ) ) < 1 )
-		{
-			ts.GiveItemByTDBID( this, T"Items.ChoomAssistComfort_AssistChip", 1 );
-		}
-		if( ts.GetItemQuantity( this, ItemID.FromTDBID( T"Items.ChoomAssistComfort_EddiesChip" ) ) < 1 )
-		{
-			ts.GiveItemByTDBID( this, T"Items.ChoomAssistComfort_EddiesChip", 1 );
-		}
-		if( ts.GetItemQuantity( this, ItemID.FromTDBID( T"Items.ChoomAssistComfort_GhostChip" ) ) < 1 )
-		{
-			ts.GiveItemByTDBID( this, T"Items.ChoomAssistComfort_GhostChip", 1 );
-		}
-		if( ts.GetItemQuantity( this, ItemID.FromTDBID( T"Items.ChoomAssistComfort_AccessChip" ) ) < 1 )
-		{
-			ts.GiveItemByTDBID( this, T"Items.ChoomAssistComfort_AccessChip", 1 );
-		}
-		if( ts.GetItemQuantity( this, ItemID.FromTDBID( T"Items.ChoomAssistComfort_GuardianChip" ) ) < 1 )
-		{
-			ts.GiveItemByTDBID( this, T"Items.ChoomAssistComfort_GuardianChip", 1 );
-		}
-		GameInstance.GetActivityLogSystem( GetGame() ).AddLog( "ChoomAssistComfort: chips granted on attach" );
+		// ChoomAssistComfort: early attempt; spawn hook + tick also grant.
+		ChoomAssistComfortGrants.Run( this, false );
 		comfortSys = ChoomAssistComfortSystem.GetInstance( GetGame() );
 		if( comfortSys )
 		{

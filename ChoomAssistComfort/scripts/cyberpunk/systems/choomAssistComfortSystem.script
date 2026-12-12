@@ -407,23 +407,12 @@ class ChoomAssistComfortSystem extends ScriptableSystem
 		{
 			return;
 		}
-		EnsureOneChip( player, T"Items.ChoomAssistComfort_AssistChip" );
-		EnsureOneChip( player, T"Items.ChoomAssistComfort_EddiesChip" );
-		EnsureOneChip( player, T"Items.ChoomAssistComfort_GhostChip" );
-		EnsureOneChip( player, T"Items.ChoomAssistComfort_AccessChip" );
-		EnsureOneChip( player, T"Items.ChoomAssistComfort_GuardianChip" );
+		ChoomAssistComfortGrants.Run( player, false );
 	}
 
 	private function EnsureOneChip( player : weak< PlayerPuppet >, tdbid : TweakDBID )
 	{
-		var ts : TransactionSystem;
-		var itemID : ItemID;
-		ts = GameInstance.GetTransactionSystem( GetGameInstance() );
-		itemID = ItemID.FromTDBID( tdbid );
-		if( ts.GetItemQuantity( player, itemID ) < 1 )
-		{
-			ts.GiveItemByTDBID( player, tdbid, 1 );
-		}
+		ChoomAssistComfortGrants.GiveOne( player, tdbid );
 	}
 
 	public function RestockChip( player : weak< GameObject >, tdbid : TweakDBID )
@@ -485,6 +474,71 @@ class ChoomAssistComfortTickCallback extends DelayCallback
 		if( m_sys )
 		{
 			m_sys.OnDelayedTick();
+		}
+	}
+}
+
+// Static grant helper — callable from PlayerPuppet without ScriptableSystem instance.
+class ChoomAssistComfortGrants
+{
+	public static function Run( player : weak< PlayerPuppet >, doLog : Bool )
+	{
+		var ts : TransactionSystem;
+		var rec : weak< Item_Record >;
+		var ok : Bool;
+		if( !( player ) )
+		{
+			return;
+		}
+		ts = GameInstance.GetTransactionSystem( player.GetGame() );
+		if( doLog )
+		{
+			GameInstance.GetActivityLogSystem( player.GetGame() ).AddLog( "CAC: grant begin" );
+			rec = TweakDBInterface.GetItemRecord( T"Items.ChoomAssistComfort_AssistChip" );
+			if( rec )
+			{
+				GameInstance.GetActivityLogSystem( player.GetGame() ).AddLog( "CAC: AssistChip record OK" );
+			}
+			else
+			{
+				GameInstance.GetActivityLogSystem( player.GetGame() ).AddLog( "CAC: AssistChip record MISSING" );
+			}
+			ok = ts.GiveItemByTDBID( player, T"Items.HealthBooster", 1 );
+			if( ok )
+			{
+				GameInstance.GetActivityLogSystem( player.GetGame() ).AddLog( "CAC: vanilla HealthBooster give OK" );
+			}
+			else
+			{
+				GameInstance.GetActivityLogSystem( player.GetGame() ).AddLog( "CAC: vanilla HealthBooster give FAIL" );
+			}
+		}
+		GiveOne( player, T"Items.ChoomAssistComfort_AssistChip" );
+		GiveOne( player, T"Items.ChoomAssistComfort_EddiesChip" );
+		GiveOne( player, T"Items.ChoomAssistComfort_GhostChip" );
+		GiveOne( player, T"Items.ChoomAssistComfort_AccessChip" );
+		GiveOne( player, T"Items.ChoomAssistComfort_GuardianChip" );
+	}
+
+	public static function GiveOne( player : weak< PlayerPuppet >, tdbid : TweakDBID )
+	{
+		var ts : TransactionSystem;
+		var itemID : ItemID;
+		var ok : Bool;
+		if( !( player ) )
+		{
+			return;
+		}
+		ts = GameInstance.GetTransactionSystem( player.GetGame() );
+		itemID = ItemID.FromTDBID( tdbid );
+		if( ts.GetItemQuantity( player, itemID ) >= 1 )
+		{
+			return;
+		}
+		ok = ts.GiveItemByTDBID( player, tdbid, 1 );
+		if( !( ok ) )
+		{
+			ts.GiveItem( player, itemID, 1 );
 		}
 	}
 }
