@@ -47,17 +47,18 @@ Confirm after deploy:
 - On load, Activity Log shows `CAC: delayed grant` / `CAC: Assist in inventory`
 - Inventory tooltips show **Assist Chip**, **Eddies Chip**, etc.
   - Blank title with Tier 5 / Long-lasting only = `LocKey#CAC_*` wired but ArchiveXL not merging
-    (local PC needs RED4ext + ArchiveXL + Codeware + TweakXL + redscript/`scc`, with
-    `archive/pc/mod/ChoomAssistComfort.archive(.xl)` and `r6/tweaks/choomassist_comfort_chips.yaml`;
-    or test via mod.io). Quit the game fully before redeploying — plugins load only at launch.
+    (local PC: see README 2.51 stack; also copy archive to `archive/pc/mod/` and yaml to `r6/tweaks/`).
+    Quit the game fully before redeploying — plugins load only at launch.
+  - **Verified 2026-12-13 (game 2.51 / Proton):** titles+descriptions OK with RED4ext `f4e4ea7`,
+    ArchiveXL 1.29.0-beta, Codeware/TweakXL 2.51 betas, plugin `Scripts/` stashed (scc 0 files).
 
 ## Launch
 
-Steam launch options must include `-modded` (e.g. `-modded %command%`).
+Steam launch options (Proton): `WINEDLLOVERRIDES=winmm=n,b %command% -modded`.
 
 ## Smoke test
 
-- [ ] Five chips appear under Consumables after load with correct custom names
+- [x] Five chips appear under Consumables after load with correct custom names
 - [ ] Assist Chip applies Classic assists
 - [ ] Eddies Chip adds money
 - [ ] Ghost Chip applies stealth extras

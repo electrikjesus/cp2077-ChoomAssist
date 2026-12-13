@@ -34,10 +34,13 @@ That menu is **mod.io** (sign in with a CD PROJEKT RED account). It does **not**
 2. Deploy: `redMod.exe deploy -root="<game>" -mod=ChoomAssistComfort -force`
 3. Launch with `-modded`. On **Proton/Linux**, RED4ext’s `bin/x64/winmm.dll` is skipped unless native winmm wins:
    `WINEDLLOVERRIDES=winmm=n,b %command% -modded`
-   After a good load you should see `red4ext/logs/red4ext.log` and ArchiveXL/TweakXL in it.
+   After a good load you should see a dated `red4ext/logs/red4ext-*.log` with ArchiveXL loaded.
 4. **Custom names:** `LocKey#CAC_*` strings live in `archives/*.archive` and are merged via `.archive.xl`.
-   - **mod.io / console:** CDPR’s loader merges ArchiveXL localization syntax.
-   - **Local PC REDmod:** install [RED4ext](https://github.com/WopsS/RED4ext) + [Codeware](https://github.com/psiberx/cp2077-codeware) + [ArchiveXL](https://github.com/psiberx/cp2077-archive-xl) (+ TweakXL/redscript helps) or names show blank (tooltip still opens).
+   - **mod.io / console:** CDPR’s loader merges ArchiveXL localization syntax (no Nexus RED4ext needed).
+   - **Local PC REDmod (verified on game 2.51):** mirror `archives/*` into `archive/pc/mod/`, plus:
+     - RED4ext **with 2.51 support** (master/`f4e4ea7` until a 1.32 release)
+     - ArchiveXL **1.29+**, Codeware **1.22+**, TweakXL **1.13+** (2.51 betas)
+     - If REDscript fails on `Codeware.Global.reds` (`CResource` unknown), stash plugin `Scripts/` folders — **DLL localization still resolves names**.
 5. Load a save. Chips should read **Assist Chip**, **Eddies Chip**, **Ghost Chip**, **Access Chip**, **Guardian Chip**.
 6. Assign them to consumable quickslots.
 
