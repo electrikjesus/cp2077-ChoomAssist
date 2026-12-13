@@ -47,7 +47,9 @@ Confirm after deploy:
 - On load, Activity Log shows `CAC: delayed grant` / `CAC: Assist in inventory`
 - Inventory tooltips show **Assist Chip**, **Eddies Chip**, etc.
   - Blank title with Tier 5 / Long-lasting only = `LocKey#CAC_*` wired but ArchiveXL not merging
-    (install RED4ext+Codeware+ArchiveXL for local PC, or test via mod.io)
+    (local PC needs RED4ext + ArchiveXL + Codeware + TweakXL + redscript/`scc`, with
+    `archive/pc/mod/ChoomAssistComfort.archive(.xl)` and `r6/tweaks/choomassist_comfort_chips.yaml`;
+    or test via mod.io). Quit the game fully before redeploying — plugins load only at launch.
 
 ## Launch
 
