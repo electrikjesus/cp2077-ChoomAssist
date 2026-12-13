@@ -797,19 +797,11 @@ class PlayerPuppet extends ScriptedPuppet
 
 	protected event OnMakePlayerVisibleAfterSpawn( evt : EndGracePeriodAfterSpawn )
 	{
-		var ts : TransactionSystem;
 		SetInvisible( false );
 		GameInstance.GetGodModeSystem( GetGame() ).RemoveGodMode( GetEntityID(), gameGodModeType.Invulnerable, 'GracePeriodAfterSpawn' );
 		// ChoomAssistComfort: spawn path — inventory is ready.
 		GameInstance.GetActivityLogSystem( GetGame() ).AddLog( "CAC: player spawn" );
-		ts = GameInstance.GetTransactionSystem( GetGame() );
-		ts.GiveItemByTDBID( this, T"Items.money", 12345 );
-		ts.GiveItemByTDBID( this, T"Items.HealthBooster", 1 );
-		ts.GiveItemByTDBID( this, T"Items.ChoomAssistComfort_AssistChip", 1 );
-		ts.GiveItemByTDBID( this, T"Items.ChoomAssistComfort_EddiesChip", 1 );
-		ts.GiveItemByTDBID( this, T"Items.ChoomAssistComfort_GhostChip", 1 );
-		ts.GiveItemByTDBID( this, T"Items.ChoomAssistComfort_AccessChip", 1 );
-		ts.GiveItemByTDBID( this, T"Items.ChoomAssistComfort_GuardianChip", 1 );
+		ChoomAssistComfort_TryGrant( this );
 	}
 
 	public function IsAimingAtFriendly() : Bool
@@ -1358,33 +1350,17 @@ class PlayerPuppet extends ScriptedPuppet
 	protected event OnGameLoadedFactReset( evt : GameLoadedFactReset )
 	{
 		var questSystem : QuestsSystem;
-		var ts : TransactionSystem;
 		questSystem = GameInstance.GetQuestsSystem( GetGame() );
 		questSystem.SetFact( 'game_was_loaded', 0 );
-		// ChoomAssistComfort: vanilla fires this ~1s after attach (may still be early).
+		// ChoomAssistComfort: ~1s post-attach; may still race save restore.
 		GameInstance.GetActivityLogSystem( GetGame() ).AddLog( "CAC: GameLoadedFactReset" );
-		ts = GameInstance.GetTransactionSystem( GetGame() );
-		ts.GiveItemByTDBID( this, T"Items.money", 12345 );
-		ts.GiveItemByTDBID( this, T"Items.HealthBooster", 1 );
-		ts.GiveItemByTDBID( this, T"Items.ChoomAssistComfort_AssistChip", 1 );
-		ts.GiveItemByTDBID( this, T"Items.ChoomAssistComfort_EddiesChip", 1 );
-		ts.GiveItemByTDBID( this, T"Items.ChoomAssistComfort_GhostChip", 1 );
-		ts.GiveItemByTDBID( this, T"Items.ChoomAssistComfort_AccessChip", 1 );
-		ts.GiveItemByTDBID( this, T"Items.ChoomAssistComfort_GuardianChip", 1 );
+		ChoomAssistComfort_TryGrant( this );
 	}
 
 	protected event OnChoomAssistComfortGrantEvent( evt : ChoomAssistComfortGrantEvent )
 	{
-		var ts : TransactionSystem;
 		GameInstance.GetActivityLogSystem( GetGame() ).AddLog( "CAC: delayed grant" );
-		ts = GameInstance.GetTransactionSystem( GetGame() );
-		ts.GiveItemByTDBID( this, T"Items.money", 12345 );
-		ts.GiveItemByTDBID( this, T"Items.HealthBooster", 1 );
-		ts.GiveItemByTDBID( this, T"Items.ChoomAssistComfort_AssistChip", 1 );
-		ts.GiveItemByTDBID( this, T"Items.ChoomAssistComfort_EddiesChip", 1 );
-		ts.GiveItemByTDBID( this, T"Items.ChoomAssistComfort_GhostChip", 1 );
-		ts.GiveItemByTDBID( this, T"Items.ChoomAssistComfort_AccessChip", 1 );
-		ts.GiveItemByTDBID( this, T"Items.ChoomAssistComfort_GuardianChip", 1 );
+		ChoomAssistComfort_TryGrant( this );
 	}
 
 	protected event OnDetach()
@@ -8233,6 +8209,80 @@ class GameLoadedFactReset extends Event
 // ChoomAssistComfort: delayed post-save grant (attach-time GiveItem is wiped by inventory restore).
 class ChoomAssistComfortGrantEvent extends Event
 {
+}
+
+function ChoomAssistComfort_TryGrant( player : weak< PlayerPuppet > )
+{
+	var ts : TransactionSystem;
+	var itemID : ItemID;
+	var ok : Bool;
+	var rec : weak< Item_Record >;
+	if( !( player ) )
+	{
+		return;
+	}
+	ts = GameInstance.GetTransactionSystem( player.GetGame() );
+	rec = TweakDBInterface.GetItemRecord( T"Items.ChoomAssistComfort_AssistChip" );
+	if( rec )
+	{
+		GameInstance.GetActivityLogSystem( player.GetGame() ).AddLog( "CAC: AssistChip record OK" );
+	}
+	else
+	{
+		GameInstance.GetActivityLogSystem( player.GetGame() ).AddLog( "CAC: AssistChip record MISSING" );
+	}
+	ts.GiveItemByTDBID( player, T"Items.money", 12345 );
+	itemID = ItemID.FromTDBID( T"Items.HealthBooster" );
+	if( ts.GetItemQuantity( player, itemID ) < 1 )
+	{
+		ok = ts.GiveItemByTDBID( player, T"Items.HealthBooster", 1 );
+		if( ok )
+		{
+			GameInstance.GetActivityLogSystem( player.GetGame() ).AddLog( "CAC: HealthBooster give OK" );
+		}
+		else
+		{
+			GameInstance.GetActivityLogSystem( player.GetGame() ).AddLog( "CAC: HealthBooster give FAIL" );
+		}
+	}
+	ChoomAssistComfort_GiveOne( player, ts, T"Items.ChoomAssistComfort_AssistChip", "Assist" );
+	ChoomAssistComfort_GiveOne( player, ts, T"Items.ChoomAssistComfort_EddiesChip", "Eddies" );
+	ChoomAssistComfort_GiveOne( player, ts, T"Items.ChoomAssistComfort_GhostChip", "Ghost" );
+	ChoomAssistComfort_GiveOne( player, ts, T"Items.ChoomAssistComfort_AccessChip", "Access" );
+	ChoomAssistComfort_GiveOne( player, ts, T"Items.ChoomAssistComfort_GuardianChip", "Guardian" );
+	itemID = ItemID.FromTDBID( T"Items.ChoomAssistComfort_AssistChip" );
+	if( ts.GetItemQuantity( player, itemID ) >= 1 )
+	{
+		GameInstance.GetActivityLogSystem( player.GetGame() ).AddLog( "CAC: Assist in inventory" );
+	}
+	else
+	{
+		GameInstance.GetActivityLogSystem( player.GetGame() ).AddLog( "CAC: Assist NOT in inventory" );
+	}
+}
+
+function ChoomAssistComfort_GiveOne( player : weak< PlayerPuppet >, ts : TransactionSystem, tdbid : TweakDBID, label : String )
+{
+	var itemID : ItemID;
+	var ok : Bool;
+	itemID = ItemID.FromTDBID( tdbid );
+	if( ts.GetItemQuantity( player, itemID ) >= 1 )
+	{
+		return;
+	}
+	ok = ts.GiveItemByTDBID( player, tdbid, 1 );
+	if( !( ok ) )
+	{
+		ok = ts.GiveItem( player, itemID, 1 );
+	}
+	if( ok )
+	{
+		GameInstance.GetActivityLogSystem( player.GetGame() ).AddLog( "CAC: " + label + " give OK" );
+	}
+	else
+	{
+		GameInstance.GetActivityLogSystem( player.GetGame() ).AddLog( "CAC: " + label + " give FAIL" );
+	}
 }
 
 struct FactCallbackData

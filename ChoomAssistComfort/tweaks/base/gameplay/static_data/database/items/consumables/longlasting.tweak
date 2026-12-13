@@ -630,304 +630,34 @@ OxyBoosterUIDataAbility : GameplayLogicPackageUIData
 	localizedDescription = "LocKey#43550";
 }
 
-// ChoomAssistComfort chips — explicit ConsumableItem (no parent inheritance).
-ChoomAssistComfort_AssistChip : ConsumableItem
+// ChoomAssistComfort chips — inherit LongLasting/boosters so Quantity + inventory flats exist.
+// Bare ConsumableItem clones toast "Looted" but never stick (qty stays 0 → grant loop).
+ChoomAssistComfort_AssistChip : HealthBooster
 {
-	displayName = "LocKey#43539";
-	localizedDescription = "LocKey#43540";
-	entityName = "";
-	iconPath = "health_booster";
-	itemType = "ItemType.Con_LongLasting";
-	consumableType = "";
-	consumableBaseName = "ConsumableBaseName.HealthBooster";
-	itemCategory = "ItemCategory.Consumable";
-	equipArea = "EquipmentArea.Consumable";
-	itemSecondaryAction = "ItemAction.Consume";
-	placementSlots =
-	[
-		"AttachmentSlots.WeaponLeft"
-	];
-	tags =
-	[
-		"Preload", "Consumable", "LongLasting"
-	];
-	objectActions =
-	[
-		"ItemAction.Drop",
-		"ItemAction.ConsumableDisassemble",
-		{
-			completionEffects =
-			[
-				{
-					statusEffect = "BaseStatusEffect.HealthBooster";
-				}
-			];
-		} : Consume
-	];
-	buyPrice =
-	[
-		"Price.LongLastingConsumable"
-	];
-	sellPrice =
-	[
-		"Price.LongLastingConsumable"
-	];
-	OnEquip =
-	[
-		{
-			UIData =
-			{
-				intValues =
-				[
-					10
-				];
-			} : HealthBoosterUIDataAbility;
-		}
-	];
-	statModifierGroups =
-	[
-		"Items.LongLastingConsumableDuration"
-	];
 	quality = "Quality.Legendary";
 	canDrop = false;
 }
 
-ChoomAssistComfort_EddiesChip : ConsumableItem
+ChoomAssistComfort_EddiesChip : StaminaBooster
 {
-	displayName = "LocKey#43542";
-	localizedDescription = "LocKey#43543";
-	entityName = "";
-	iconPath = "stamina_booster";
-	itemType = "ItemType.Con_LongLasting";
-	consumableBaseName = "ConsumableBaseName.StaminaBooster";
-	itemCategory = "ItemCategory.Consumable";
-	equipArea = "EquipmentArea.Consumable";
-	itemSecondaryAction = "ItemAction.Consume";
-	placementSlots =
-	[
-		"AttachmentSlots.WeaponLeft"
-	];
-	tags =
-	[
-		"Preload", "Consumable", "LongLasting"
-	];
-	objectActions =
-	[
-		"ItemAction.Drop",
-		"ItemAction.ConsumableDisassemble",
-		{
-			completionEffects =
-			[
-				{
-					statusEffect = "BaseStatusEffect.StaminaBooster";
-				}
-			];
-		} : Consume
-	];
-	buyPrice =
-	[
-		"Price.LongLastingConsumable"
-	];
-	sellPrice =
-	[
-		"Price.LongLastingConsumable"
-	];
-	OnEquip =
-	[
-		{
-			UIData =
-			{
-				floatValues =
-				[
-					20
-				];
-			} : StaminaBoosterUIDataAbility;
-		}
-	];
-	statModifierGroups =
-	[
-		"Items.LongLastingConsumableDuration"
-	];
 	quality = "Quality.Legendary";
 	canDrop = false;
 }
 
-ChoomAssistComfort_GhostChip : ConsumableItem
+ChoomAssistComfort_GhostChip : MemoryBooster
 {
-	displayName = "LocKey#43545";
-	localizedDescription = "LocKey#43546";
-	entityName = "";
-	iconPath = "memory_booster";
-	itemType = "ItemType.Con_LongLasting";
-	consumableBaseName = "ConsumableBaseName.MemoryBooster";
-	itemCategory = "ItemCategory.Consumable";
-	equipArea = "EquipmentArea.Consumable";
-	itemSecondaryAction = "ItemAction.Consume";
-	placementSlots =
-	[
-		"AttachmentSlots.WeaponLeft"
-	];
-	tags =
-	[
-		"Preload", "Consumable", "LongLasting"
-	];
-	objectActions =
-	[
-		"ItemAction.Drop",
-		"ItemAction.ConsumableDisassemble",
-		{
-			completionEffects =
-			[
-				{
-					statusEffect = "BaseStatusEffect.MemoryBooster";
-				}
-			];
-		} : Consume
-	];
-	buyPrice =
-	[
-		"Price.LongLastingConsumable"
-	];
-	sellPrice =
-	[
-		"Price.LongLastingConsumable"
-	];
-	OnEquip =
-	[
-		{
-			UIData =
-			{
-				intValues =
-				[
-					2
-				];
-			} : MemoryBoosterUIDataAbility;
-		}
-	];
-	statModifierGroups =
-	[
-		"Items.LongLastingConsumableDuration"
-	];
 	quality = "Quality.Legendary";
 	canDrop = false;
 }
 
-ChoomAssistComfort_AccessChip : ConsumableItem
+ChoomAssistComfort_AccessChip : CarryCapacityBooster
 {
-	displayName = "LocKey#43548";
-	localizedDescription = "LocKey#43549";
-	entityName = "";
-	iconPath = "carry_capacity_booster";
-	itemType = "ItemType.Con_LongLasting";
-	consumableBaseName = "ConsumableBaseName.CarryCapacityBooster";
-	itemCategory = "ItemCategory.Consumable";
-	equipArea = "EquipmentArea.Consumable";
-	itemSecondaryAction = "ItemAction.Consume";
-	placementSlots =
-	[
-		"AttachmentSlots.WeaponLeft"
-	];
-	tags =
-	[
-		"Preload", "Consumable", "LongLasting"
-	];
-	objectActions =
-	[
-		"ItemAction.Drop",
-		"ItemAction.ConsumableDisassemble",
-		{
-			completionEffects =
-			[
-				{
-					statusEffect = "BaseStatusEffect.CarryCapacityBooster";
-				}
-			];
-		} : Consume
-	];
-	buyPrice =
-	[
-		"Price.LongLastingConsumable"
-	];
-	sellPrice =
-	[
-		"Price.LongLastingConsumable"
-	];
-	OnEquip =
-	[
-		{
-			UIData =
-			{
-				intValues =
-				[
-					50
-				];
-			} : CarryCapacityBoosterUIDataAbility;
-		}
-	];
-	statModifierGroups =
-	[
-		"Items.LongLastingConsumableDuration"
-	];
 	quality = "Quality.Legendary";
 	canDrop = false;
 }
 
-ChoomAssistComfort_GuardianChip : ConsumableItem
+ChoomAssistComfort_GuardianChip : HealthBooster
 {
-	displayName = "LocKey#43539";
-	localizedDescription = "LocKey#43540";
-	entityName = "";
-	iconPath = "health_booster";
-	itemType = "ItemType.Con_LongLasting";
-	consumableBaseName = "ConsumableBaseName.HealthBooster";
-	itemCategory = "ItemCategory.Consumable";
-	equipArea = "EquipmentArea.Consumable";
-	itemSecondaryAction = "ItemAction.Consume";
-	placementSlots =
-	[
-		"AttachmentSlots.WeaponLeft"
-	];
-	tags =
-	[
-		"Preload", "Consumable", "LongLasting"
-	];
-	objectActions =
-	[
-		"ItemAction.Drop",
-		"ItemAction.ConsumableDisassemble",
-		{
-			completionEffects =
-			[
-				{
-					statusEffect = "BaseStatusEffect.HealthBooster";
-				}
-			];
-		} : Consume
-	];
-	buyPrice =
-	[
-		"Price.LongLastingConsumable"
-	];
-	sellPrice =
-	[
-		"Price.LongLastingConsumable"
-	];
-	OnEquip =
-	[
-		{
-			UIData =
-			{
-				intValues =
-				[
-					10
-				];
-			} : HealthBoosterUIDataAbility;
-		}
-	];
-	statModifierGroups =
-	[
-		"Items.LongLastingConsumableDuration"
-	];
 	quality = "Quality.Legendary";
 	canDrop = false;
 }
