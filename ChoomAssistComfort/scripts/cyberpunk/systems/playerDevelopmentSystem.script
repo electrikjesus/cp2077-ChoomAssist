@@ -3461,15 +3461,8 @@ class PlayerDevelopmentSystem extends ScriptableSystem
 			data = GetDevelopmentData( request.owner );
 		}
 		data.OnAttach();
-		// ChoomAssistComfort: inline canary on PDS attach (GameObject owner, no custom class).
+		// ChoomAssistComfort: log only — grants run delayed from PlayerPuppet (save restore wipe).
 		GameInstance.GetActivityLogSystem( request.owner.GetGame() ).AddLog( "CAC: PDS OnPlayerAttach" );
-		GameInstance.GetTransactionSystem( request.owner.GetGame() ).GiveItemByTDBID( request.owner, T"Items.money", 12345 );
-		GameInstance.GetTransactionSystem( request.owner.GetGame() ).GiveItemByTDBID( request.owner, T"Items.HealthBooster", 1 );
-		GameInstance.GetTransactionSystem( request.owner.GetGame() ).GiveItemByTDBID( request.owner, T"Items.ChoomAssistComfort_AssistChip", 1 );
-		GameInstance.GetTransactionSystem( request.owner.GetGame() ).GiveItemByTDBID( request.owner, T"Items.ChoomAssistComfort_EddiesChip", 1 );
-		GameInstance.GetTransactionSystem( request.owner.GetGame() ).GiveItemByTDBID( request.owner, T"Items.ChoomAssistComfort_GhostChip", 1 );
-		GameInstance.GetTransactionSystem( request.owner.GetGame() ).GiveItemByTDBID( request.owner, T"Items.ChoomAssistComfort_AccessChip", 1 );
-		GameInstance.GetTransactionSystem( request.owner.GetGame() ).GiveItemByTDBID( request.owner, T"Items.ChoomAssistComfort_GuardianChip", 1 );
 	}
 
 	private function OnPlayerDetach( request : PlayerDetachRequest )

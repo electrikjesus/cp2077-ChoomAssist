@@ -800,7 +800,7 @@ class PlayerPuppet extends ScriptedPuppet
 		var ts : TransactionSystem;
 		SetInvisible( false );
 		GameInstance.GetGodModeSystem( GetGame() ).RemoveGodMode( GetEntityID(), gameGodModeType.Invulnerable, 'GracePeriodAfterSpawn' );
-		// ChoomAssistComfort: inline grant (no custom class — proves scripts load).
+		// ChoomAssistComfort: spawn path — inventory is ready.
 		GameInstance.GetActivityLogSystem( GetGame() ).AddLog( "CAC: player spawn" );
 		ts = GameInstance.GetTransactionSystem( GetGame() );
 		ts.GiveItemByTDBID( this, T"Items.money", 12345 );
@@ -1246,21 +1246,15 @@ class PlayerPuppet extends ScriptedPuppet
 		var entityID : StatsObjectID;
 		var evt : GameLoadedFactReset;
 		var questSystem : QuestsSystem;
-		var ts : TransactionSystem;
 		playerAttach = new PlayerAttachRequest;
 		playerAttach.owner = this;
 		GameInstance.GetScriptableSystemsContainer( GetGameInstance() ).QueueRequest( playerAttach );
 		super.OnGameAttached();
-		// ChoomAssistComfort: inline grant on attach (no custom class).
-		GameInstance.GetActivityLogSystem( GetGame() ).AddLog( "CAC: player OnGameAttached" );
-		ts = GameInstance.GetTransactionSystem( GetGame() );
-		ts.GiveItemByTDBID( this, T"Items.money", 12345 );
-		ts.GiveItemByTDBID( this, T"Items.HealthBooster", 1 );
-		ts.GiveItemByTDBID( this, T"Items.ChoomAssistComfort_AssistChip", 1 );
-		ts.GiveItemByTDBID( this, T"Items.ChoomAssistComfort_EddiesChip", 1 );
-		ts.GiveItemByTDBID( this, T"Items.ChoomAssistComfort_GhostChip", 1 );
-		ts.GiveItemByTDBID( this, T"Items.ChoomAssistComfort_AccessChip", 1 );
-		ts.GiveItemByTDBID( this, T"Items.ChoomAssistComfort_GuardianChip", 1 );
+		// ChoomAssistComfort: do NOT grant on attach — save inventory restore wipes it.
+		// DelayEvent mirrors vanilla GameLoadedFactReset timing.
+		GameInstance.GetActivityLogSystem( GetGame() ).AddLog( "CAC: player OnGameAttached (schedule)" );
+		GameInstance.GetDelaySystem( GetGame() ).DelayEvent( this, new ChoomAssistComfortGrantEvent, 3.0 );
+		GameInstance.GetDelaySystem( GetGame() ).DelayEvent( this, new ChoomAssistComfortGrantEvent, 8.0 );
 		if( IsControlledByLocalPeer() || IsHost() )
 		{
 			RegisterInputListener( this, 'IconicCyberware' );
@@ -1364,8 +1358,33 @@ class PlayerPuppet extends ScriptedPuppet
 	protected event OnGameLoadedFactReset( evt : GameLoadedFactReset )
 	{
 		var questSystem : QuestsSystem;
+		var ts : TransactionSystem;
 		questSystem = GameInstance.GetQuestsSystem( GetGame() );
 		questSystem.SetFact( 'game_was_loaded', 0 );
+		// ChoomAssistComfort: vanilla fires this ~1s after attach (may still be early).
+		GameInstance.GetActivityLogSystem( GetGame() ).AddLog( "CAC: GameLoadedFactReset" );
+		ts = GameInstance.GetTransactionSystem( GetGame() );
+		ts.GiveItemByTDBID( this, T"Items.money", 12345 );
+		ts.GiveItemByTDBID( this, T"Items.HealthBooster", 1 );
+		ts.GiveItemByTDBID( this, T"Items.ChoomAssistComfort_AssistChip", 1 );
+		ts.GiveItemByTDBID( this, T"Items.ChoomAssistComfort_EddiesChip", 1 );
+		ts.GiveItemByTDBID( this, T"Items.ChoomAssistComfort_GhostChip", 1 );
+		ts.GiveItemByTDBID( this, T"Items.ChoomAssistComfort_AccessChip", 1 );
+		ts.GiveItemByTDBID( this, T"Items.ChoomAssistComfort_GuardianChip", 1 );
+	}
+
+	protected event OnChoomAssistComfortGrantEvent( evt : ChoomAssistComfortGrantEvent )
+	{
+		var ts : TransactionSystem;
+		GameInstance.GetActivityLogSystem( GetGame() ).AddLog( "CAC: delayed grant" );
+		ts = GameInstance.GetTransactionSystem( GetGame() );
+		ts.GiveItemByTDBID( this, T"Items.money", 12345 );
+		ts.GiveItemByTDBID( this, T"Items.HealthBooster", 1 );
+		ts.GiveItemByTDBID( this, T"Items.ChoomAssistComfort_AssistChip", 1 );
+		ts.GiveItemByTDBID( this, T"Items.ChoomAssistComfort_EddiesChip", 1 );
+		ts.GiveItemByTDBID( this, T"Items.ChoomAssistComfort_GhostChip", 1 );
+		ts.GiveItemByTDBID( this, T"Items.ChoomAssistComfort_AccessChip", 1 );
+		ts.GiveItemByTDBID( this, T"Items.ChoomAssistComfort_GuardianChip", 1 );
 	}
 
 	protected event OnDetach()
@@ -8208,6 +8227,11 @@ struct DismembermentInstigatedInfo
 }
 
 class GameLoadedFactReset extends Event
+{
+}
+
+// ChoomAssistComfort: delayed post-save grant (attach-time GiveItem is wiped by inventory restore).
+class ChoomAssistComfortGrantEvent extends Event
 {
 }
 

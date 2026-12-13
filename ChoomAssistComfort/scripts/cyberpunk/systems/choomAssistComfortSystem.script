@@ -32,9 +32,9 @@ class ChoomAssistComfortSystem extends ScriptableSystem
 
 	private export function OnPlayerAttach( request : PlayerAttachRequest )
 	{
-		EnsureChips();
+		// Chips granted delayed from PlayerPuppet (save restore wipe on attach).
 		StartTickLoop();
-		LogMsg( "OnPlayerAttach: EnsureChips" );
+		LogMsg( "OnPlayerAttach: tick started" );
 	}
 
 	public function IsGuardianActive() : Bool
