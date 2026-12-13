@@ -8,15 +8,15 @@ This is the REDmod edition on branch `modio/choomassist-comfort`. The full CET o
 
 Five consumable **chips** (grant themselves into inventory when you load a save). Put them on the vanilla **consumable quickslot / D-pad** — not the quickhack wheel:
 
-| Chip (use / effect) | Inventory label (temporary LocKey) | Icon | Action |
-| --- | --- | --- | --- |
-| Assist | Black-market health booster name | `asskick` | Classic all-assists + progression |
-| Eddies | Black-market stamina booster name | `stamina_tube` | +100000 eddies |
-| Ghost | Black-market memory booster name | `ram_nugs` | Full stealth bundle |
-| Access (Bypass locks) | Black-market carry booster name | `ol_donkey` | Unlock door/vehicle under reticle |
-| Guardian (God mode) | Oxygen Booster name | `oxygen_booster` | Toggle: invuln, ammo top-up, no fall damage |
+| Chip (effect) | Inventory name (borrowed LocKey) | Icon | Tooltip fingerprint | Action |
+| --- | --- | --- | --- | --- |
+| Assist | Perk Point skillbook title | `perk_point_skillbook` | int **11** | Classic all-assists + progression |
+| Eddies | Attribute Point skillbook title | `crafting_skillbook` | int **22** / 100000 | +100000 eddies |
+| Ghost | Cool skillbook title | `stealth_skillbook` | int **33** | Full stealth bundle |
+| Access | Technical Ability skillbook title | `engineering_skillbook` | int **44** | Unlock door/vehicle under reticle |
+| Guardian | Body skillbook title | `brawling_skillbook` | int **55** | Toggle invuln / ammo / no fall damage |
 
-Custom “Assist Chip” style names need ArchiveXL localization (not in this REDmod-only package yet). Until then, look for those five Legendary icons — not vanilla Max Health Boost.
+True “Assist Chip” strings need ArchiveXL. Until then: five Legendary **skillbook** icons with those titles — not food and not Max Health Boost.
 
 Guardian is a **toggle** (use again to turn off). Scripted quest kills can still end the run.
 

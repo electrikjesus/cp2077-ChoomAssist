@@ -630,50 +630,139 @@ OxyBoosterUIDataAbility : GameplayLogicPackageUIData
 	localizedDescription = "LocKey#43550";
 }
 
-// ChoomAssistComfort chips — inherit boosters for inventory flats, but use distinct
-// blackmarket / oxy icons + LocKeys so they don't look like vanilla Max Health Boost.
-// (Custom "Assist Chip" strings need ArchiveXL later; these LocKeys are tell-apart labels.)
+// ChoomAssistComfort chips — LongLasting inventory flats + skillbook icons (never censored).
+// Titles reuse skillbook LocKeys so each tooltip name/desc differs (ArchiveXL can replace later).
+// OnEquip UIData intValues are unique fingerprints in the item card.
+ChoomAssistComfort_AssistUIData : GameplayLogicPackageUIData
+{
+	localizedDescription = "LocKey#2693";
+}
+
+ChoomAssistComfort_EddiesUIData : GameplayLogicPackageUIData
+{
+	localizedDescription = "LocKey#93845";
+}
+
+ChoomAssistComfort_GhostUIData : GameplayLogicPackageUIData
+{
+	localizedDescription = "LocKey#93280";
+}
+
+ChoomAssistComfort_AccessUIData : GameplayLogicPackageUIData
+{
+	localizedDescription = "LocKey#51170";
+}
+
+ChoomAssistComfort_GuardianUIData : GameplayLogicPackageUIData
+{
+	localizedDescription = "LocKey#93274";
+}
+
 ChoomAssistComfort_AssistChip : HealthBooster
 {
-	displayName = "LocKey#92988";
-	localizedDescription = "LocKey#92992";
-	iconPath = "asskick";
+	displayName = "LocKey#51160";
+	localizedDescription = "LocKey#2694";
+	iconPath = "perk_point_skillbook";
 	quality = "Quality.Legendary";
 	canDrop = false;
+	OnEquip =
+	[
+		{
+			UIData =
+			{
+				intValues =
+				[
+					11
+				];
+			} : ChoomAssistComfort_AssistUIData;
+		}
+	];
 }
 
 ChoomAssistComfort_EddiesChip : StaminaBooster
 {
-	displayName = "LocKey#92967";
-	localizedDescription = "LocKey#92969";
-	iconPath = "stamina_tube";
+	displayName = "LocKey#93844";
+	localizedDescription = "LocKey#93848";
+	iconPath = "crafting_skillbook";
 	quality = "Quality.Legendary";
 	canDrop = false;
+	OnEquip =
+	[
+		{
+			UIData =
+			{
+				intValues =
+				[
+					22
+				];
+				floatValues =
+				[
+					100000
+				];
+			} : ChoomAssistComfort_EddiesUIData;
+		}
+	];
 }
 
 ChoomAssistComfort_GhostChip : MemoryBooster
 {
-	displayName = "LocKey#92972";
-	localizedDescription = "LocKey#92973";
-	iconPath = "ram_nugs";
+	displayName = "LocKey#93279";
+	localizedDescription = "LocKey#93280";
+	iconPath = "stealth_skillbook";
 	quality = "Quality.Legendary";
 	canDrop = false;
+	OnEquip =
+	[
+		{
+			UIData =
+			{
+				intValues =
+				[
+					33
+				];
+			} : ChoomAssistComfort_GhostUIData;
+		}
+	];
 }
 
 ChoomAssistComfort_AccessChip : CarryCapacityBooster
 {
-	displayName = "LocKey#92989";
-	localizedDescription = "LocKey#92990";
-	iconPath = "ol_donkey";
+	displayName = "LocKey#51169";
+	localizedDescription = "LocKey#51170";
+	iconPath = "engineering_skillbook";
 	quality = "Quality.Legendary";
 	canDrop = false;
+	OnEquip =
+	[
+		{
+			UIData =
+			{
+				intValues =
+				[
+					44
+				];
+			} : ChoomAssistComfort_AccessUIData;
+		}
+	];
 }
 
 ChoomAssistComfort_GuardianChip : HealthBooster
 {
-	displayName = "LocKey#43551";
-	localizedDescription = "LocKey#43552";
-	iconPath = "oxygen_booster";
+	displayName = "LocKey#93273";
+	localizedDescription = "LocKey#93274";
+	iconPath = "brawling_skillbook";
 	quality = "Quality.Legendary";
 	canDrop = false;
+	OnEquip =
+	[
+		{
+			UIData =
+			{
+				intValues =
+				[
+					55
+				];
+			} : ChoomAssistComfort_GuardianUIData;
+		}
+	];
 }

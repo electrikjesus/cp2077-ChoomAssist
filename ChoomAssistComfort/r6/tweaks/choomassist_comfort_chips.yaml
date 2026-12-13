@@ -1,44 +1,43 @@
 # ChoomAssistComfort utility chips (TweakXL / docs mirror).
-# Official REDmod deploy uses:
-#   tweaks/base/gameplay/static_data/database/items/consumables/longlasting.tweak
-# Distinct icons/LocKeys so chips don't look like vanilla Max Health Boost.
+# Official REDmod deploy uses longlasting.tweak.
+# Skillbook icons + LocKeys = distinct inventory cards (no censored blackmarket art).
 
 Items.ChoomAssistComfort_AssistChip:
   $base: Items.HealthBooster
-  displayName: LocKey#92988
-  localizedDescription: LocKey#92992
-  iconPath: asskick
+  displayName: LocKey#51160
+  localizedDescription: LocKey#2694
+  iconPath: perk_point_skillbook
   quality: Quality.Legendary
   canDrop: false
 
 Items.ChoomAssistComfort_EddiesChip:
   $base: Items.StaminaBooster
-  displayName: LocKey#92967
-  localizedDescription: LocKey#92969
-  iconPath: stamina_tube
+  displayName: LocKey#93844
+  localizedDescription: LocKey#93848
+  iconPath: crafting_skillbook
   quality: Quality.Legendary
   canDrop: false
 
 Items.ChoomAssistComfort_GhostChip:
   $base: Items.MemoryBooster
-  displayName: LocKey#92972
-  localizedDescription: LocKey#92973
-  iconPath: ram_nugs
+  displayName: LocKey#93279
+  localizedDescription: LocKey#93280
+  iconPath: stealth_skillbook
   quality: Quality.Legendary
   canDrop: false
 
 Items.ChoomAssistComfort_AccessChip:
   $base: Items.CarryCapacityBooster
-  displayName: LocKey#92989
-  localizedDescription: LocKey#92990
-  iconPath: ol_donkey
+  displayName: LocKey#51169
+  localizedDescription: LocKey#51170
+  iconPath: engineering_skillbook
   quality: Quality.Legendary
   canDrop: false
 
 Items.ChoomAssistComfort_GuardianChip:
   $base: Items.HealthBooster
-  displayName: LocKey#43551
-  localizedDescription: LocKey#43552
-  iconPath: oxygen_booster
+  displayName: LocKey#93273
+  localizedDescription: LocKey#93274
+  iconPath: brawling_skillbook
   quality: Quality.Legendary
   canDrop: false
