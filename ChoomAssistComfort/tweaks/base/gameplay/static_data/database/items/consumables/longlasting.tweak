@@ -630,34 +630,50 @@ OxyBoosterUIDataAbility : GameplayLogicPackageUIData
 	localizedDescription = "LocKey#43550";
 }
 
-// ChoomAssistComfort chips — inherit LongLasting/boosters so Quantity + inventory flats exist.
-// Bare ConsumableItem clones toast "Looted" but never stick (qty stays 0 → grant loop).
+// ChoomAssistComfort chips — inherit boosters for inventory flats, but use distinct
+// blackmarket / oxy icons + LocKeys so they don't look like vanilla Max Health Boost.
+// (Custom "Assist Chip" strings need ArchiveXL later; these LocKeys are tell-apart labels.)
 ChoomAssistComfort_AssistChip : HealthBooster
 {
+	displayName = "LocKey#92988";
+	localizedDescription = "LocKey#92992";
+	iconPath = "asskick";
 	quality = "Quality.Legendary";
 	canDrop = false;
 }
 
 ChoomAssistComfort_EddiesChip : StaminaBooster
 {
+	displayName = "LocKey#92967";
+	localizedDescription = "LocKey#92969";
+	iconPath = "stamina_tube";
 	quality = "Quality.Legendary";
 	canDrop = false;
 }
 
 ChoomAssistComfort_GhostChip : MemoryBooster
 {
+	displayName = "LocKey#92972";
+	localizedDescription = "LocKey#92973";
+	iconPath = "ram_nugs";
 	quality = "Quality.Legendary";
 	canDrop = false;
 }
 
 ChoomAssistComfort_AccessChip : CarryCapacityBooster
 {
+	displayName = "LocKey#92989";
+	localizedDescription = "LocKey#92990";
+	iconPath = "ol_donkey";
 	quality = "Quality.Legendary";
 	canDrop = false;
 }
 
 ChoomAssistComfort_GuardianChip : HealthBooster
 {
+	displayName = "LocKey#43551";
+	localizedDescription = "LocKey#43552";
+	iconPath = "oxygen_booster";
 	quality = "Quality.Legendary";
 	canDrop = false;
 }

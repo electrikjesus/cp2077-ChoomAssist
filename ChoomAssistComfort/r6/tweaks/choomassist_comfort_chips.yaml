@@ -1,30 +1,44 @@
 # ChoomAssistComfort utility chips (TweakXL / docs mirror).
 # Official REDmod deploy uses:
 #   tweaks/base/gameplay/static_data/database/items/consumables/longlasting.tweak
-# (full copy of vanilla longlasting.tweak + chip clones at the end).
-# Flat mods/Mod/tweaks/*.tweak clones do NOT inherit booster fields under REDmod.
+# Distinct icons/LocKeys so chips don't look like vanilla Max Health Boost.
 
 Items.ChoomAssistComfort_AssistChip:
   $base: Items.HealthBooster
+  displayName: LocKey#92988
+  localizedDescription: LocKey#92992
+  iconPath: asskick
   quality: Quality.Legendary
   canDrop: false
 
 Items.ChoomAssistComfort_EddiesChip:
   $base: Items.StaminaBooster
+  displayName: LocKey#92967
+  localizedDescription: LocKey#92969
+  iconPath: stamina_tube
   quality: Quality.Legendary
   canDrop: false
 
 Items.ChoomAssistComfort_GhostChip:
   $base: Items.MemoryBooster
+  displayName: LocKey#92972
+  localizedDescription: LocKey#92973
+  iconPath: ram_nugs
   quality: Quality.Legendary
   canDrop: false
 
 Items.ChoomAssistComfort_AccessChip:
   $base: Items.CarryCapacityBooster
+  displayName: LocKey#92989
+  localizedDescription: LocKey#92990
+  iconPath: ol_donkey
   quality: Quality.Legendary
   canDrop: false
 
 Items.ChoomAssistComfort_GuardianChip:
   $base: Items.HealthBooster
+  displayName: LocKey#43551
+  localizedDescription: LocKey#43552
+  iconPath: oxygen_booster
   quality: Quality.Legendary
   canDrop: false
