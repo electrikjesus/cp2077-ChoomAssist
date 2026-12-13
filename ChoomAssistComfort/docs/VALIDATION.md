@@ -50,7 +50,11 @@ Confirm after deploy:
     (local PC: see README 2.51 stack; also copy archive to `archive/pc/mod/` and yaml to `r6/tweaks/`).
     Quit the game fully before redeploying — plugins load only at launch.
   - **Verified 2026-12-13 (game 2.51 / Proton):** titles+descriptions OK with RED4ext `f4e4ea7`,
-    ArchiveXL 1.29.0-beta, Codeware/TweakXL 2.51 betas, plugin `Scripts/` stashed (scc 0 files).
+    ArchiveXL 1.29.0-beta, Codeware/TweakXL 2.51 betas, plugin `Scripts/` stashed.
+  - **Do not** let redscript/`scc` overwrite `r6/cache/modded/final.redscripts` with an empty
+    `.modded` blob — that drops REDmod `CAC:` grant/restock scripts (no Activity Log lines on load).
+    Keep `engine/config/base/scripts.ini` `EnableCompilation = "false"` while testing XL locally,
+    and re-run `redMod deploy -mod=ChoomAssistComfort -force` if `CAC:` strings vanish from the blob.
 
 ## Launch
 
