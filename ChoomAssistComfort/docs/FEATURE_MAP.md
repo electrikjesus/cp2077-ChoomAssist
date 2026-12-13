@@ -6,11 +6,11 @@ Source: CET `assists.lua` / `qol.lua` / Open Sesame `init.lua` on branch `modio/
 
 | Chip TweakDBID | Label | Payload |
 | --- | --- | --- |
-| `Items.ChoomAssistComfort_AssistChip` | Assist | Classic all-assists + progression max |
-| `Items.ChoomAssistComfort_EddiesChip` | Eddies | +100000 eddies |
-| `Items.ChoomAssistComfort_GhostChip` | Ghost | Full stealth bundle |
-| `Items.ChoomAssistComfort_AccessChip` | Bypass locks | Look-at door/vehicle unlock (Open Sesame) |
-| `Items.ChoomAssistComfort_GuardianChip` | God mode | Toggle: no damage taken, infinite ammo, no fall damage |
+| `Items.ChoomAssistComfort_AssistChip` | Assist Chip | Classic all-assists + progression max |
+| `Items.ChoomAssistComfort_EddiesChip` | Eddies Chip | +100000 eddies |
+| `Items.ChoomAssistComfort_GhostChip` | Ghost Chip | Full stealth bundle |
+| `Items.ChoomAssistComfort_AccessChip` | Access Chip | Look-at door/vehicle unlock (Open Sesame) |
+| `Items.ChoomAssistComfort_GuardianChip` | Guardian Chip | Toggle: no damage taken, infinite ammo, no fall damage |
 
 ## Classic assists (Assist Chip)
 

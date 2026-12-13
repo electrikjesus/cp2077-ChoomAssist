@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# Structural check for ChoomAssistComfort (no RedMod.exe required).
+# Structural check for ChoomAssistComfort REDmod package (no redMod.exe required).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 fail=0
+
 need() {
   if [[ ! -e "$1" ]]; then
     echo "MISSING: $1"
@@ -11,50 +12,78 @@ need() {
     echo "OK: $1"
   fi
 }
+
 need "$ROOT/info.json"
 need "$ROOT/README.md"
 need "$ROOT/CREDITS.md"
+need "$ROOT/archives/ChoomAssistComfort.archive"
+need "$ROOT/archives/ChoomAssistComfort.archive.xl"
+need "$ROOT/scripts/info.json"
+need "$ROOT/scripts/cyberpunk/player/player.script"
+need "$ROOT/scripts/cyberpunk/systems/choomAssistComfortSystem.script"
+need "$ROOT/scripts/cyberpunk/items/actions/itemActionsHelper.script"
+need "$ROOT/tweaks/info.json"
+need "$ROOT/tweaks/base/gameplay/static_data/database/items/consumables/longlasting.tweak"
 need "$ROOT/r6/tweaks/choomassist_comfort_chips.yaml"
-need "$ROOT/r6/scripts/ChoomAssistComfort/ChoomAssistComfortSystem.reds"
-need "$ROOT/r6/scripts/ChoomAssistComfort/ChoomAssistComfortHooks.reds"
-need "$ROOT/docs/FEATURE_MAP.md"
-need "$ROOT/docs/VALIDATION.md"
+
+if [[ -d "$ROOT/r6/scripts" ]]; then
+  echo "FAIL: stale r6/scripts/ must not ship (use scripts/cyberpunk/…)"
+  fail=1
+else
+  echo "OK: no stale r6/scripts/"
+fi
 
 python3 -c "
 import json
 from pathlib import Path
-p = Path(r'$ROOT/info.json')
-data = json.loads(p.read_text())
-assert data.get('name') == 'ChoomAssistComfort'
-assert data.get('version')
-print('OK: info.json parses, name=', data['name'], 'version=', data['version'])
+root = Path(r'$ROOT')
+root_info = json.loads((root / 'info.json').read_text())
+assert root_info.get('name') == 'ChoomAssistComfort', root_info
+ver = root_info.get('version')
+assert ver, 'root version missing'
+for rel in ('scripts/info.json', 'tweaks/info.json'):
+    data = json.loads((root / rel).read_text())
+    assert data.get('name') == 'ChoomAssistComfort', rel
+    assert data.get('version') == ver, f'{rel} version {data.get(\"version\")} != {ver}'
+print('OK: info.json parses, name=ChoomAssistComfort version=', ver)
 "
 
 chips=(
-  Items.ChoomAssistComfort_AssistChip
-  Items.ChoomAssistComfort_EddiesChip
-  Items.ChoomAssistComfort_GhostChip
-  Items.ChoomAssistComfort_AccessChip
-  Items.ChoomAssistComfort_GuardianChip
+  AssistChip
+  EddiesChip
+  GhostChip
+  AccessChip
+  GuardianChip
 )
-for c in "${chips[@]}"; do
-  if grep -q "$c" "$ROOT/r6/tweaks/choomassist_comfort_chips.yaml" \
-     && grep -q "$c" "$ROOT/r6/scripts/ChoomAssistComfort/ChoomAssistComfortHooks.reds"; then
-    echo "OK: chip wired $c"
+tweak="$ROOT/tweaks/base/gameplay/static_data/database/items/consumables/longlasting.tweak"
+yaml="$ROOT/r6/tweaks/choomassist_comfort_chips.yaml"
+for short in "${chips[@]}"; do
+  rec="ChoomAssistComfort_${short}"
+  if grep -q "$rec" "$tweak" \
+     && grep -q "Items.$rec" "$yaml" \
+     && grep -q "LocKey#CAC_${short}_name" "$tweak"; then
+    echo "OK: chip wired $rec + LocKey#CAC_${short}_name"
   else
-    echo "MISSING wiring: $c"
+    echo "MISSING wiring: $rec (tweak/yaml/LocKey)"
     fail=1
   fi
 done
 
-if grep -qE 'open_sesame_kill|ExplodeVehicle|:Kill\(' "$ROOT/r6/scripts/ChoomAssistComfort/"*.reds; then
+if grep -q 'choomassist_comfort' "$ROOT/archives/ChoomAssistComfort.archive.xl"; then
+  echo "OK: archive.xl localization path"
+else
+  echo "FAIL: archive.xl missing choomassist_comfort localization entry"
+  fail=1
+fi
+
+if grep -rqE 'open_sesame_kill|ExplodeVehicle' "$ROOT/scripts/cyberpunk"; then
   echo "FAIL: kill/explode path should not be present"
   fail=1
 else
   echo "OK: no Open Sesame kill/explode"
 fi
 
-if grep -qiE 'GameOptions|ImGui' "$ROOT/r6/scripts/ChoomAssistComfort/"*.reds; then
+if grep -rqiE 'GameOptions|ImGui' "$ROOT/scripts/cyberpunk"; then
   echo "FAIL: CET-only APIs in scripts"
   fail=1
 else

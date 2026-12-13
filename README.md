@@ -11,6 +11,8 @@ Cyberpunk 2077 accessibility / QoL mod.
 
 You are on the **mod.io** branch if this tree contains `ChoomAssistComfort/` as the shippable package. CET Lua files at the repo root are kept as the reference catalog for Classic / stealth values.
 
+**0.3.0 package:** from `ChoomAssistComfort/`, run `docs/package.sh` → `dist/ChoomAssistComfort-0.3.0.zip` (mod.io / `mods/` install).
+
 ## Remote
 
 - GitHub: [electrikjesus/cp2077-ChoomAssist](https://github.com/electrikjesus/cp2077-ChoomAssist)

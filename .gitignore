@@ -1,2 +1,3 @@
 settings.json
 *.log
+dist/

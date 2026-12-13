@@ -2,7 +2,7 @@
 
 Accessibility comfort package for Cyberpunk 2077’s in-game **Mods** menu (mod.io Cross-Platform Mod Support). **No CET.**
 
-This is the REDmod edition on branch `modio/choomassist-comfort`. The full CET overlay remains on `main`.
+Version **0.3.0**. REDmod edition on branch `modio/choomassist-comfort`. The full CET overlay remains on `main`.
 
 ## What you get
 
@@ -16,7 +16,7 @@ Five consumable **chips** (grant themselves into inventory when you load a save)
 | Access | **Access Chip** | `engineering_skillbook` | Unlock door/vehicle under reticle |
 | Guardian | **Guardian Chip** | `brawling_skillbook` | Toggle invuln / ammo / no fall damage |
 
-Names/descriptions come from `archives/ChoomAssistComfort.archive` + `.archive.xl` (mod.io-compatible ArchiveXL localization). Rebuild from [archive_src/](archive_src/README.md).
+Names/descriptions come from `archives/ChoomAssistComfort.archive` + `.archive.xl` (ArchiveXL localization syntax). Rebuild from [archive_src/](archive_src/README.md) (developer tree; not in the release zip).
 
 Guardian is a **toggle** (use again to turn off). Scripted quest kills can still end the run.
 
@@ -26,29 +26,40 @@ That menu is **mod.io** (sign in with a CD PROJEKT RED account). It does **not**
 
 ## Install (local PC / REDmod)
 
-1. Copy this folder to `Cyberpunk 2077/mods/ChoomAssistComfort` with:
+1. Unzip so you have `Cyberpunk 2077/mods/ChoomAssistComfort/` with:
    - `info.json`
-   - `archives/ChoomAssistComfort.archive` + `.archive.xl` (custom LocKeys)
-   - `scripts/cyberpunk/...` (official SCC overlays)
+   - `archives/ChoomAssistComfort.archive` + `.archive.xl`
+   - `scripts/cyberpunk/…` (official SCC path overlays)
    - `tweaks/base/gameplay/static_data/database/items/consumables/longlasting.tweak`
-2. Deploy: `redMod.exe deploy -root="<game>" -mod=ChoomAssistComfort -force`
-3. Launch with `-modded`. On **Proton/Linux**, RED4ext’s `bin/x64/winmm.dll` is skipped unless native winmm wins:
-   `WINEDLLOVERRIDES=winmm=n,b %command% -modded`
-   After a good load you should see a dated `red4ext/logs/red4ext-*.log` with ArchiveXL loaded.
-4. **Custom names:** `LocKey#CAC_*` strings live in `archives/*.archive` and are merged via `.archive.xl`.
-   - **mod.io / console:** CDPR’s loader merges ArchiveXL localization syntax (no Nexus RED4ext needed).
-   - **Local PC REDmod (verified on game 2.51):** mirror `archives/*` into `archive/pc/mod/`, plus:
-     - RED4ext **with 2.51 support** (master/`f4e4ea7` until a 1.32 release)
-     - ArchiveXL **1.29+**, Codeware **1.22+**, TweakXL **1.13+** (2.51 betas)
-     - If REDscript fails on `Codeware.Global.reds` (`CResource` unknown), stash plugin `Scripts/` folders — **DLL localization still resolves names**.
-5. Load a save. Chips should read **Assist Chip**, **Eddies Chip**, **Ghost Chip**, **Access Chip**, **Guardian Chip**.
-6. Assign them to consumable quickslots.
+   - `r6/tweaks/choomassist_comfort_chips.yaml` (TweakXL mirror; optional for names)
+2. Deploy:
+   ```bat
+   cd "...\Cyberpunk 2077\tools\redmod\bin"
+   redMod.exe deploy -root="...\Cyberpunk 2077" -mod=ChoomAssistComfort -force -reportProgress
+   ```
+3. Launch with `-modded` (Steam: `%command% -modded`).
+4. Load a save. Activity Log should show `CAC:` grant lines; Consumables should list the five chips.
 
 See [docs/VALIDATION.md](docs/VALIDATION.md).
 
+### Local PC names (optional)
+
+mod.io / console merges XL localization without Nexus ArchiveXL. For **local** `-modded` testing on PC so tooltips show **Assist Chip** etc.:
+
+- Steam/Proton: `WINEDLLOVERRIDES=winmm=n,b %command% -modded`
+- Mirror `archives/*` into `archive/pc/mod/`
+- RED4ext (2.51-capable build) + ArchiveXL 1.29+ (+ Codeware/TweakXL as needed)
+- Do **not** let an empty redscript/`scc` compile replace `r6/cache/modded/final.redscripts` — that drops REDmod `CAC:` grant scripts. Prefer `EnableCompilation = "false"` while testing XL locally, then `redMod deploy` again if grants vanish.
+
 ## Publish (mod.io)
 
-Package this folder with REDmod’s upload flow so cloud cooking validates scripts. Prefer REDmod packaging over a raw website zip.
+1. From the repo: `ChoomAssistComfort/docs/package.sh`  
+   → writes `dist/ChoomAssistComfort-0.3.0.zip` (allowlisted REDmod tree only).
+2. Upload that zip via REDmod’s packaging/upload flow (preferred) or the mod.io website so cloud cooking validates scripts.
+3. Listing copy: frame as **accessibility / comfort**; credit **Open Sesame** / Mingming Cui for Bypass locks ([CREDITS.md](CREDITS.md)).
+4. ArchiveXL **Localization** syntax (`.archive` + `.archive.xl`) is cross-platform on mod.io — players do not need Nexus ArchiveXL for names on that path.
+
+`docs/check-package.sh` is the pre-flight structural check (also run by `package.sh`).
 
 ## Not included
 

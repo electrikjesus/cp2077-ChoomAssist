@@ -5,16 +5,23 @@
 ```
 ChoomAssistComfort/
   info.json
+  README.md
+  CREDITS.md
   archives/
     ChoomAssistComfort.archive       # localization CR2W (cooked)
     ChoomAssistComfort.archive.xl    # ArchiveXL localization registration
-  archive_src/                       # rebuild sources (see archive_src/README.md)
-  scripts/cyberpunk/items/actions/itemActionsHelper.script
-  scripts/cyberpunk/systems/choomAssistComfortSystem.script
-  scripts/cyberpunk/player/player.script
-  tweaks/base/gameplay/static_data/database/items/consumables/longlasting.tweak
+  scripts/
+    info.json
+    cyberpunk/items/actions/itemActionsHelper.script
+    cyberpunk/systems/choomAssistComfortSystem.script
+    cyberpunk/player/player.script
+  tweaks/
+    info.json
+    base/gameplay/static_data/database/items/consumables/longlasting.tweak
   r6/tweaks/choomassist_comfort_chips.yaml
 ```
+
+Developer-only (not in release zip): `archive_src/`, `docs/`.
 
 Official SCC does **not** accept community `func` / `ref` / `@wrapMethod` in the local REDmod deploy path used here. Hooks are classic path overlays under `scripts/cyberpunk/…`.
 
@@ -32,6 +39,17 @@ Do **not** define new items only under `tweaks/*.tweak` at the mod root — REDm
 
 Tweaks reference them as `LocKey#CAC_AssistChip_name` (etc.). Rebuild archive after editing `archive_src/.../en-us.json.json`.
 
+## Package
+
+```bash
+cd ChoomAssistComfort
+./docs/check-package.sh
+./docs/package.sh
+# → ../dist/ChoomAssistComfort-<version>.zip
+```
+
+Confirm zip contains only the allowlisted tree (`info.json`, `README.md`, `CREDITS.md`, `archives/`, `scripts/`, `tweaks/`, `r6/tweaks/`) and **not** `archive_src/` or `docs/`.
+
 ## Deploy (Proton / Windows)
 
 ```bat
@@ -47,7 +65,7 @@ Confirm after deploy:
 - On load, Activity Log shows `CAC: delayed grant` / `CAC: Assist in inventory`
 - Inventory tooltips show **Assist Chip**, **Eddies Chip**, etc.
   - Blank title with Tier 5 / Long-lasting only = `LocKey#CAC_*` wired but ArchiveXL not merging
-    (local PC: see README 2.51 stack; also copy archive to `archive/pc/mod/` and yaml to `r6/tweaks/`).
+    (local PC: see README “Local PC names”; also copy archive to `archive/pc/mod/`).
     Quit the game fully before redeploying — plugins load only at launch.
   - **Verified 2026-12-13 (game 2.51 / Proton):** titles+descriptions OK with RED4ext `f4e4ea7`,
     ArchiveXL 1.29.0-beta, Codeware/TweakXL 2.51 betas, plugin `Scripts/` stashed.
@@ -58,18 +76,21 @@ Confirm after deploy:
 
 ## Launch
 
-Steam launch options (Proton): `WINEDLLOVERRIDES=winmm=n,b %command% -modded`.
+Steam launch options (Proton, for local XL names): `WINEDLLOVERRIDES=winmm=n,b %command% -modded`.  
+mod.io / REDmod-only: `%command% -modded` is enough for grants; names depend on platform XL merge.
 
 ## Smoke test
 
+Verified 2026-12-13 (fresh older save + consume/restock):
+
 - [x] Five chips appear under Consumables after load with correct custom names
-- [ ] Assist Chip applies Classic assists
-- [ ] Eddies Chip adds money
-- [ ] Ghost Chip applies stealth extras
-- [ ] Access Chip opens a locked door / unlocks a vehicle under reticle
-- [ ] Guardian Chip toggles invulnerability + ammo top-up + no fall damage
-- [ ] Chips restock after use; quickslot works on gamepad
+- [x] Assist Chip applies Classic assists
+- [x] Eddies Chip adds money
+- [x] Ghost Chip applies stealth extras
+- [x] Access Chip opens a locked door / unlocks a vehicle under reticle
+- [x] Guardian Chip toggles invulnerability + ammo top-up + no fall damage
+- [x] Chips restock after use (`LOOTED:` / grant path); Activity Log shows `CAC:` on load
 
 ## mod.io
 
-Upload via REDmod’s packaging path. Frame as accessibility / comfort. Credit Open Sesame / Mingming Cui for Bypass locks. ArchiveXL **Localization** syntax is listed as cross-platform in CDPR’s mod.io content guide.
+Upload `dist/ChoomAssistComfort-<version>.zip` via REDmod’s packaging path (or website upload). Frame as accessibility / comfort. Credit Open Sesame / Mingming Cui for Bypass locks. ArchiveXL **Localization** syntax is listed as cross-platform in CDPR’s mod.io content guide.
