@@ -14,6 +14,7 @@ need() {
 }
 
 need "$ROOT/info.json"
+need "$ROOT/INSTALL.md"
 need "$ROOT/README.md"
 need "$ROOT/CREDITS.md"
 need "$ROOT/archives/ChoomAssistComfort.archive"

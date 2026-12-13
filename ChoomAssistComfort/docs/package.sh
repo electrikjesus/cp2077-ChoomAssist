@@ -17,7 +17,7 @@ rm -rf "$STAGE"
 mkdir -p "$STAGE"
 
 # Explicit allowlist — no archive_src/, docs/, or orphan paths.
-cp -a "$ROOT/info.json" "$ROOT/README.md" "$ROOT/CREDITS.md" "$STAGE/"
+cp -a "$ROOT/info.json" "$ROOT/INSTALL.md" "$ROOT/README.md" "$ROOT/CREDITS.md" "$STAGE/"
 cp -a "$ROOT/archives" "$STAGE/"
 cp -a "$ROOT/scripts" "$STAGE/"
 cp -a "$ROOT/tweaks" "$STAGE/"

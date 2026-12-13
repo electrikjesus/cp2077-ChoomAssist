@@ -5,6 +5,7 @@
 ```
 ChoomAssistComfort/
   info.json
+  INSTALL.md
   README.md
   CREDITS.md
   archives/
@@ -48,7 +49,7 @@ cd ChoomAssistComfort
 # → ../dist/ChoomAssistComfort-<version>.zip
 ```
 
-Confirm zip contains only the allowlisted tree (`info.json`, `README.md`, `CREDITS.md`, `archives/`, `scripts/`, `tweaks/`, `r6/tweaks/`) and **not** `archive_src/` or `docs/`.
+Confirm zip contains only the allowlisted tree (`info.json`, `INSTALL.md`, `README.md`, `CREDITS.md`, `archives/`, `scripts/`, `tweaks/`, `r6/tweaks/`) and **not** `archive_src/` or `docs/`.
 
 ## Deploy (Proton / Windows)
 

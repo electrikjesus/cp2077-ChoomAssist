@@ -2,7 +2,9 @@
 
 Accessibility comfort package for Cyberpunk 2077’s in-game **Mods** menu (mod.io Cross-Platform Mod Support). **No CET.**
 
-Version **0.3.0**. REDmod edition on branch `modio/choomassist-comfort`. The full CET overlay remains on `main`.
+**Players:** start with **[INSTALL.md](INSTALL.md)** (simple install + how to use the chips).
+
+Version **0.3.0**. REDmod edition on branch `modio/choomassist-comfort`. The rest of this file is for packaging and local-PC debugging.
 
 ## What you get
 
