@@ -33,9 +33,11 @@ That menu is **mod.io** (sign in with a CD PROJEKT RED account). It does **not**
    - `tweaks/base/gameplay/static_data/database/items/consumables/longlasting.tweak`
 2. Deploy: `redMod.exe deploy -root="<game>" -mod=ChoomAssistComfort -force`
 3. Launch with `-modded` (Steam launch options: `-modded %command%`).
-   Local name resolution needs ArchiveXL (or a mod.io install that merges XL localization).
-4. Load a save. You should receive five Legendary skillbook-looking chips named Assist / Eddies / Ghost / Access / Guardian.
-5. Assign them to consumable quickslots.
+4. **Custom names:** `LocKey#CAC_*` strings live in `archives/*.archive` and are merged via `.archive.xl`.
+   - **mod.io / console:** CDPR’s loader merges ArchiveXL localization syntax.
+   - **Local PC REDmod:** install [RED4ext](https://github.com/WopsS/RED4ext) + [Codeware](https://github.com/psiberx/cp2077-codeware) + [ArchiveXL](https://github.com/psiberx/cp2077-archive-xl) or names show blank (tooltip still opens).
+5. Load a save. Chips should read **Assist Chip**, **Eddies Chip**, **Ghost Chip**, **Access Chip**, **Guardian Chip**.
+6. Assign them to consumable quickslots.
 
 See [docs/VALIDATION.md](docs/VALIDATION.md).
 

@@ -45,7 +45,9 @@ Confirm after deploy:
 - `r6/cache/modded/tweakdb_ep1.str` contains `ChoomAssistComfort_AssistChip` and `CAC_AssistChip_name`
 - `mods/ChoomAssistComfort/archives/ChoomAssistComfort.archive` is present with `.archive.xl`
 - On load, Activity Log shows `CAC: delayed grant` / `CAC: Assist in inventory`
-- Inventory tooltips show **Assist Chip**, **Eddies Chip**, etc. (not blank; blank = XL merge missing)
+- Inventory tooltips show **Assist Chip**, **Eddies Chip**, etc.
+  - Blank title with Tier 5 / Long-lasting only = `LocKey#CAC_*` wired but ArchiveXL not merging
+    (install RED4ext+Codeware+ArchiveXL for local PC, or test via mod.io)
 
 ## Launch
 
