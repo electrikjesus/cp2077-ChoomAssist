@@ -5,16 +5,32 @@
 ```
 ChoomAssistComfort/
   info.json
-  scripts/cyberpunk/items/actions/itemActionsHelper.script   # ConsumeItem hook
-  scripts/cyberpunk/systems/choomAssistComfortSystem.script  # payloads + tick
+  archives/
+    ChoomAssistComfort.archive       # localization CR2W (cooked)
+    ChoomAssistComfort.archive.xl    # ArchiveXL localization registration
+  archive_src/                       # rebuild sources (see archive_src/README.md)
+  scripts/cyberpunk/items/actions/itemActionsHelper.script
+  scripts/cyberpunk/systems/choomAssistComfortSystem.script
+  scripts/cyberpunk/player/player.script
   tweaks/base/gameplay/static_data/database/items/consumables/longlasting.tweak
-      # full vanilla copy + chip clones (REDmod requires this path for inheritance)
-  r6/tweaks/choomassist_comfort_chips.yaml                   # TweakXL mirror (docs / PC frameworks)
+  r6/tweaks/choomassist_comfort_chips.yaml
 ```
 
 Official SCC does **not** accept community `func` / `ref` / `@wrapMethod` in the local REDmod deploy path used here. Hooks are classic path overlays under `scripts/cyberpunk/…`.
 
 Do **not** define new items only under `tweaks/*.tweak` at the mod root — REDmod will register names but will not flatten inheritance from `HealthBooster` / `LongLasting`, so `GiveItemByTDBID` grants nothing.
+
+## Localization LocKeys
+
+| secondaryKey | English |
+| --- | --- |
+| `CAC_AssistChip_name` / `_desc` | Assist Chip / assists + progression |
+| `CAC_EddiesChip_name` / `_desc` | Eddies Chip / eddies payout |
+| `CAC_GhostChip_name` / `_desc` | Ghost Chip / stealth |
+| `CAC_AccessChip_name` / `_desc` | Access Chip / bypass locks |
+| `CAC_GuardianChip_name` / `_desc` | Guardian Chip / god-mode toggle |
+
+Tweaks reference them as `LocKey#CAC_AssistChip_name` (etc.). Rebuild archive after editing `archive_src/.../en-us.json.json`.
 
 ## Deploy (Proton / Windows)
 
@@ -25,12 +41,11 @@ redMod.exe deploy -root="...\Cyberpunk 2077" -mod=ChoomAssistComfort -force -rep
 
 Confirm after deploy:
 
-- `r6/cache/modded/final.redscripts` contains `ChoomAssistComfort`
-- `r6/cache/modded/tweakdb_ep1.str` contains `ChoomAssistComfort_AssistChip` (and siblings)
-- After deploy, `Items.ChoomAssistComfort_AssistChip` flats should match a vanilla booster
-  (iconPath / objectActions / OnEquip / …). Only `.quality`+`.canDrop` means inheritance failed.
-- On load, Activity Log should show `ChoomAssistComfort: grant on attach` and
-  `EnsureChips assistQty=1` (0 means GiveItem still failed).
+- `r6/cache/modded/final.redscripts` contains `ChoomAssistComfort` / `CAC:`
+- `r6/cache/modded/tweakdb_ep1.str` contains `ChoomAssistComfort_AssistChip` and `CAC_AssistChip_name`
+- `mods/ChoomAssistComfort/archives/ChoomAssistComfort.archive` is present with `.archive.xl`
+- On load, Activity Log shows `CAC: delayed grant` / `CAC: Assist in inventory`
+- Inventory tooltips show **Assist Chip**, **Eddies Chip**, etc. (not blank; blank = XL merge missing)
 
 ## Launch
 
@@ -38,7 +53,7 @@ Steam launch options must include `-modded` (e.g. `-modded %command%`).
 
 ## Smoke test
 
-- [ ] Five chips appear under Consumables after load (not quickhacks)
+- [ ] Five chips appear under Consumables after load with correct custom names
 - [ ] Assist Chip applies Classic assists
 - [ ] Eddies Chip adds money
 - [ ] Ghost Chip applies stealth extras
@@ -48,4 +63,4 @@ Steam launch options must include `-modded` (e.g. `-modded %command%`).
 
 ## mod.io
 
-Upload via REDmod’s packaging path. Frame as accessibility / comfort. Credit Open Sesame / Mingming Cui for Bypass locks.
+Upload via REDmod’s packaging path. Frame as accessibility / comfort. Credit Open Sesame / Mingming Cui for Bypass locks. ArchiveXL **Localization** syntax is listed as cross-platform in CDPR’s mod.io content guide.

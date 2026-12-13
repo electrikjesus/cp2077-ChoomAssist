@@ -1,0 +1,97 @@
+{
+  "Header": {
+    "WolvenKitVersion": "8.16.1",
+    "WKitJsonVersion": "0.0.9",
+    "GameVersion": 2200,
+    "ExportedDateTime": "2026-12-13T11:00:00.0000000Z",
+    "DataType": "CR2W",
+    "ArchiveFileName": ""
+  },
+  "Data": {
+    "Version": 195,
+    "BuildVersion": 0,
+    "RootChunk": {
+      "$type": "JsonResource",
+      "cookingPlatform": "PLATFORM_PC",
+      "root": {
+        "HandleId": "0",
+        "Data": {
+          "$type": "localizationPersistenceOnScreenEntries",
+          "entries": [
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Assist Chip",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "CAC_AssistChip_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Classic comfort assists and progression (attributes, points, skillbooks).",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "CAC_AssistChip_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Eddies Chip",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "CAC_EddiesChip_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Grants a large eddies payout.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "CAC_EddiesChip_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Ghost Chip",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "CAC_GhostChip_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Full stealth comfort bundle.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "CAC_GhostChip_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Access Chip",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "CAC_AccessChip_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Bypass locks: open the door or vehicle under your reticle.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "CAC_AccessChip_desc"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Guardian Chip",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "CAC_GuardianChip_name"
+            },
+            {
+              "$type": "localizationPersistenceOnScreenEntry",
+              "femaleVariant": "Toggle: no damage taken, ammo top-up, no fall damage.",
+              "maleVariant": "",
+              "primaryKey": "0",
+              "secondaryKey": "CAC_GuardianChip_desc"
+            }
+          ]
+        }
+      }
+    },
+    "EmbeddedFiles": []
+  }
+}

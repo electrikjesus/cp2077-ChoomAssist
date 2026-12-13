@@ -8,15 +8,15 @@ This is the REDmod edition on branch `modio/choomassist-comfort`. The full CET o
 
 Five consumable **chips** (grant themselves into inventory when you load a save). Put them on the vanilla **consumable quickslot / D-pad** — not the quickhack wheel:
 
-| Chip (effect) | Inventory name (borrowed LocKey) | Icon | Tooltip fingerprint | Action |
-| --- | --- | --- | --- | --- |
-| Assist | Perk Point skillbook title | `perk_point_skillbook` | int **11** | Classic all-assists + progression |
-| Eddies | Attribute Point skillbook title | `crafting_skillbook` | int **22** / 100000 | +100000 eddies |
-| Ghost | Cool skillbook title | `stealth_skillbook` | int **33** | Full stealth bundle |
-| Access | Technical Ability skillbook title | `engineering_skillbook` | int **44** | Unlock door/vehicle under reticle |
-| Guardian | Body skillbook title | `brawling_skillbook` | int **55** | Toggle invuln / ammo / no fall damage |
+| Chip | Inventory name | Icon | Action |
+| --- | --- | --- | --- |
+| Assist | **Assist Chip** | `perk_point_skillbook` | Classic all-assists + progression |
+| Eddies | **Eddies Chip** | `crafting_skillbook` | +100000 eddies |
+| Ghost | **Ghost Chip** | `stealth_skillbook` | Full stealth bundle |
+| Access | **Access Chip** | `engineering_skillbook` | Unlock door/vehicle under reticle |
+| Guardian | **Guardian Chip** | `brawling_skillbook` | Toggle invuln / ammo / no fall damage |
 
-True “Assist Chip” strings need ArchiveXL. Until then: five Legendary **skillbook** icons with those titles — not food and not Max Health Boost.
+Names/descriptions come from `archives/ChoomAssistComfort.archive` + `.archive.xl` (mod.io-compatible ArchiveXL localization). Rebuild from [archive_src/](archive_src/README.md).
 
 Guardian is a **toggle** (use again to turn off). Scripted quest kills can still end the run.
 
@@ -28,11 +28,13 @@ That menu is **mod.io** (sign in with a CD PROJEKT RED account). It does **not**
 
 1. Copy this folder to `Cyberpunk 2077/mods/ChoomAssistComfort` with:
    - `info.json`
+   - `archives/ChoomAssistComfort.archive` + `.archive.xl` (custom LocKeys)
    - `scripts/cyberpunk/...` (official SCC overlays)
    - `tweaks/base/gameplay/static_data/database/items/consumables/longlasting.tweak`
 2. Deploy: `redMod.exe deploy -root="<game>" -mod=ChoomAssistComfort -force`
 3. Launch with `-modded` (Steam launch options: `-modded %command%`).
-4. Load a save. You should receive the five chips in **Consumables**.
+   Local name resolution needs ArchiveXL (or a mod.io install that merges XL localization).
+4. Load a save. You should receive five Legendary skillbook-looking chips named Assist / Eddies / Ghost / Access / Guardian.
 5. Assign them to consumable quickslots.
 
 See [docs/VALIDATION.md](docs/VALIDATION.md).

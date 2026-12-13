@@ -630,38 +630,37 @@ OxyBoosterUIDataAbility : GameplayLogicPackageUIData
 	localizedDescription = "LocKey#43550";
 }
 
-// ChoomAssistComfort chips — LongLasting inventory flats + skillbook icons (never censored).
-// Titles reuse skillbook LocKeys so each tooltip name/desc differs (ArchiveXL can replace later).
-// OnEquip UIData intValues are unique fingerprints in the item card.
+// ChoomAssistComfort chips — LocKeys from archives/ChoomAssistComfort.archive (+ .archive.xl).
+// Skillbook icons stay (uncensored). OnEquip intValues remain fingerprint hints.
 ChoomAssistComfort_AssistUIData : GameplayLogicPackageUIData
 {
-	localizedDescription = "LocKey#2693";
+	localizedDescription = "LocKey#CAC_AssistChip_desc";
 }
 
 ChoomAssistComfort_EddiesUIData : GameplayLogicPackageUIData
 {
-	localizedDescription = "LocKey#93845";
+	localizedDescription = "LocKey#CAC_EddiesChip_desc";
 }
 
 ChoomAssistComfort_GhostUIData : GameplayLogicPackageUIData
 {
-	localizedDescription = "LocKey#93280";
+	localizedDescription = "LocKey#CAC_GhostChip_desc";
 }
 
 ChoomAssistComfort_AccessUIData : GameplayLogicPackageUIData
 {
-	localizedDescription = "LocKey#51170";
+	localizedDescription = "LocKey#CAC_AccessChip_desc";
 }
 
 ChoomAssistComfort_GuardianUIData : GameplayLogicPackageUIData
 {
-	localizedDescription = "LocKey#93274";
+	localizedDescription = "LocKey#CAC_GuardianChip_desc";
 }
 
 ChoomAssistComfort_AssistChip : HealthBooster
 {
-	displayName = "LocKey#51160";
-	localizedDescription = "LocKey#2694";
+	displayName = "LocKey#CAC_AssistChip_name";
+	localizedDescription = "LocKey#CAC_AssistChip_desc";
 	iconPath = "perk_point_skillbook";
 	quality = "Quality.Legendary";
 	canDrop = false;
@@ -681,8 +680,8 @@ ChoomAssistComfort_AssistChip : HealthBooster
 
 ChoomAssistComfort_EddiesChip : StaminaBooster
 {
-	displayName = "LocKey#93844";
-	localizedDescription = "LocKey#93848";
+	displayName = "LocKey#CAC_EddiesChip_name";
+	localizedDescription = "LocKey#CAC_EddiesChip_desc";
 	iconPath = "crafting_skillbook";
 	quality = "Quality.Legendary";
 	canDrop = false;
@@ -706,8 +705,8 @@ ChoomAssistComfort_EddiesChip : StaminaBooster
 
 ChoomAssistComfort_GhostChip : MemoryBooster
 {
-	displayName = "LocKey#93279";
-	localizedDescription = "LocKey#93280";
+	displayName = "LocKey#CAC_GhostChip_name";
+	localizedDescription = "LocKey#CAC_GhostChip_desc";
 	iconPath = "stealth_skillbook";
 	quality = "Quality.Legendary";
 	canDrop = false;
@@ -727,8 +726,8 @@ ChoomAssistComfort_GhostChip : MemoryBooster
 
 ChoomAssistComfort_AccessChip : CarryCapacityBooster
 {
-	displayName = "LocKey#51169";
-	localizedDescription = "LocKey#51170";
+	displayName = "LocKey#CAC_AccessChip_name";
+	localizedDescription = "LocKey#CAC_AccessChip_desc";
 	iconPath = "engineering_skillbook";
 	quality = "Quality.Legendary";
 	canDrop = false;
@@ -748,8 +747,8 @@ ChoomAssistComfort_AccessChip : CarryCapacityBooster
 
 ChoomAssistComfort_GuardianChip : HealthBooster
 {
-	displayName = "LocKey#93273";
-	localizedDescription = "LocKey#93274";
+	displayName = "LocKey#CAC_GuardianChip_name";
+	localizedDescription = "LocKey#CAC_GuardianChip_desc";
 	iconPath = "brawling_skillbook";
 	quality = "Quality.Legendary";
 	canDrop = false;
