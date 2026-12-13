@@ -32,10 +32,12 @@ That menu is **mod.io** (sign in with a CD PROJEKT RED account). It does **not**
    - `scripts/cyberpunk/...` (official SCC overlays)
    - `tweaks/base/gameplay/static_data/database/items/consumables/longlasting.tweak`
 2. Deploy: `redMod.exe deploy -root="<game>" -mod=ChoomAssistComfort -force`
-3. Launch with `-modded` (Steam launch options: `-modded %command%`).
+3. Launch with `-modded`. On **Proton/Linux**, RED4ext’s `bin/x64/winmm.dll` is skipped unless native winmm wins:
+   `WINEDLLOVERRIDES=winmm=n,b %command% -modded`
+   After a good load you should see `red4ext/logs/red4ext.log` and ArchiveXL/TweakXL in it.
 4. **Custom names:** `LocKey#CAC_*` strings live in `archives/*.archive` and are merged via `.archive.xl`.
    - **mod.io / console:** CDPR’s loader merges ArchiveXL localization syntax.
-   - **Local PC REDmod:** install [RED4ext](https://github.com/WopsS/RED4ext) + [Codeware](https://github.com/psiberx/cp2077-codeware) + [ArchiveXL](https://github.com/psiberx/cp2077-archive-xl) or names show blank (tooltip still opens).
+   - **Local PC REDmod:** install [RED4ext](https://github.com/WopsS/RED4ext) + [Codeware](https://github.com/psiberx/cp2077-codeware) + [ArchiveXL](https://github.com/psiberx/cp2077-archive-xl) (+ TweakXL/redscript helps) or names show blank (tooltip still opens).
 5. Load a save. Chips should read **Assist Chip**, **Eddies Chip**, **Ghost Chip**, **Access Chip**, **Guardian Chip**.
 6. Assign them to consumable quickslots.
 
